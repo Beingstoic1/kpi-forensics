@@ -1,0 +1,18 @@
+id: S11_prepayday_51_mar
+split: dev
+template: pre_payday_51
+metric: card_auth_rate
+incident_date: '2026-03-30'
+tier: easy
+injections:
+- type: calendar
+  date: '2026-03-30'
+context_events:
+- source: experiment
+  ts: 2026-03-30T00:00
+  note: Online payments toggle in card settings, 50%
+expected:
+  class: CALENDAR_EXPECTED
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

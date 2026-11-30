@@ -1,0 +1,15 @@
+id: S12_prepayday_51_feb
+split: dev
+template: pre_payday_51
+metric: card_auth_rate
+incident_date: '2026-02-26'
+tier: medium
+injections:
+- type: calendar
+  date: '2026-02-26'
+context_events: []
+expected:
+  class: CALENDAR_EXPECTED
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

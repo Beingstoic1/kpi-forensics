@@ -1,0 +1,26 @@
+id: S08_paid_social_burst_all
+split: dev
+template: paid_social_burst
+metric: activation_rate_48h
+incident_date: '2026-02-19'
+tier: medium
+injections:
+- type: traffic_mix
+  filter:
+    channel: paid_social
+  magnitude: 3.0
+  window:
+    start: '2026-02-19'
+    end: '2026-02-19'
+context_events:
+- source: campaign
+  ts: 2026-02-16T00:00
+  channel: paid_social
+  country: ALL
+  note: Spring creator burst, lookalike audiences, GBP 18k/day
+expected:
+  class: MIX_SHIFT
+  root_segments:
+  - channel: paid_social
+  explained_share: null
+  action_keyword: alert_growth

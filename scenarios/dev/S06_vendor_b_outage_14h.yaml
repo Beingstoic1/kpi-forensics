@@ -1,0 +1,29 @@
+id: S06_vendor_b_outage_14h
+split: dev
+template: vendor_b_outage
+metric: activation_rate_48h
+incident_date: '2026-03-12'
+tier: hard
+injections:
+- type: vendor_outage
+  vendor: vendor_b
+  step: kyc_passed
+  window:
+    start: 2026-03-12T06:00
+    end: 2026-03-12T20:00
+context_events:
+- source: vendor_incident
+  ts: 2026-03-12T06:10
+  vendor: vendor_b
+  note: 'Degraded performance: identity checks queued'
+- source: campaign
+  ts: 2026-03-09T00:00
+  channel: paid_social
+  country: UK
+  note: 'Creator burst: student segment'
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - kyc_vendor: vendor_b
+  explained_share: null
+  action_keyword: escalate_vendor

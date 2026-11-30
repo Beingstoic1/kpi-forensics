@@ -1,0 +1,77 @@
+# Synthetic neobank world (SPEC §4). All values are inputs; nothing here is an expected answer.
+start_date: 2026-01-05
+days: 90
+seed: 42
+
+signups:
+  base: 2200
+  dow_multipliers: [1.05, 1.03, 1.02, 1.00, 0.97, 0.85, 0.88]   # Mon..Sun
+  noise_sigma: 0.05
+
+shares:
+  country: {UK: 0.55, IE: 0.15, DE: 0.20, FR: 0.10}
+  platform: {ios: 0.48, android: 0.44, web: 0.08}
+  channel: {organic: 0.35, paid_social: 0.25, referral: 0.15, app_store_search: 0.15, partner: 0.10}
+  device_tier: {low: 0.25, mid: 0.45, high: 0.30}
+
+kyc_vendor_by_country: {UK: vendor_a, IE: vendor_a, DE: vendor_b, FR: vendor_b}
+
+releases:
+  rollout: [[0, 0.01], [2, 0.10], [4, 0.50], [7, 1.00]]   # days since release -> share of users
+  ios:
+    initial: "7.0"
+    schedule: [["7.1", 2026-01-13], ["7.2", 2026-01-27], ["7.3", 2026-02-10],
+               ["7.4", 2026-02-24], ["7.5", 2026-03-10], ["7.6", 2026-03-24]]
+  android:
+    initial: "5.0"
+    schedule: [["5.1", 2026-01-20], ["5.2", 2026-02-03], ["5.3", 2026-02-17],
+               ["5.4", 2026-03-03], ["5.5", 2026-03-17], ["5.6", 2026-03-31]]
+
+funnel:
+  steps: [kyc_submitted, kyc_passed, card_ordered, card_activated]
+  # target marginal rates; card_activated is the 48h rate given card_ordered
+  target_rates: {kyc_submitted: 0.78, kyc_passed: 0.86, card_ordered: 0.80, card_activated: 0.72}
+  day_effect_sigma: 0.03
+  effects:          # logit offsets
+    channel:
+      paid_social: {kyc_submitted: -0.5, card_activated: -0.3}
+      referral: {kyc_submitted: 0.25, card_activated: 0.15}
+      partner: {kyc_submitted: 0.10}
+      app_store_search: {kyc_submitted: 0.05}
+    country:
+      DE: {kyc_passed: -0.10}
+      FR: {kyc_passed: -0.15, kyc_submitted: -0.05}
+      IE: {kyc_submitted: 0.05}
+    device_tier:
+      low: {kyc_submitted: -0.15, card_activated: -0.10}
+      high: {kyc_submitted: 0.10, card_activated: 0.10}
+  lags_hours:       # log-normal per step: median hours and sigma of log
+    kyc_submitted: {median: 0.6, sigma: 1.0}
+    kyc_passed: {median: 3.0, sigma: 1.0}
+    card_ordered: {median: 1.5, sigma: 1.0}
+    card_activated: {median: 14.0, sigma: 0.9}
+  client_event_reliability: 0.985
+  holiday_kyc_extra_lag_hours: 40   # vendor manual-review queue closed on a local bank holiday
+
+auth:
+  existing_active_users: 20000
+  txn_rate_per_user: 0.6
+  dow_multipliers: [0.97, 0.98, 1.00, 1.03, 1.12, 1.05, 0.85]
+  payday_multiplier: 1.4            # UK, last working day of month and the day after
+  shares:
+    bin_range: {BIN_R1: 0.25, BIN_R2: 0.20, BIN_R3: 0.18, BIN_R4: 0.15, BIN_R5: 0.12, BIN_R6: 0.10}
+    txn_type: {pos: 0.55, online: 0.35, atm: 0.10}
+    mcc_group: {grocery: 0.30, dining: 0.15, travel: 0.10, retail: 0.25, digital: 0.20}
+    three_ds_online: {y: 0.60, n: 0.40}
+    acquirer_route: {route_1: 0.75, route_2: 0.25}
+  base_approval: 0.94
+  bin_effect_pp: {BIN_R1: 0.010, BIN_R2: 0.005, BIN_R3: 0.000, BIN_R4: -0.005, BIN_R5: -0.010, BIN_R6: -0.015}
+  txn_type_effect_pp: {pos: 0.010, online: -0.015, atm: 0.000}
+  day_effect_sigma: 0.04
+  decline_mix: {"51": 0.40, "05": 0.25, "91": 0.08, "54": 0.09, "57": 0.10, "14": 0.08}
+  pre_payday_days: 5
+  pre_payday_max_extra_51: 0.015    # extra code-51 decline probability on payday-1, linear ramp
+
+partitions:
+  client_events_per_active_user: 25
+  card_status_changes_per_active_card: 0.02

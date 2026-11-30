@@ -1,0 +1,32 @@
+# Metric registry: the ONLY place metric formulas are defined (SPEC R9).
+activation_rate_48h:
+  cube: cube_funnel_daily
+  numerator: activated_48h_client      # what the dashboard shows
+  numerator_truth: activated_48h_server
+  denominator: signups
+  tree: [kyc_submitted/signups, kyc_passed/kyc_submitted,
+         card_ordered/kyc_passed, activated_48h_client/card_ordered]
+  maturity_hours: 48
+  dims: [country, platform, app_version, channel, device_tier, kyc_vendor]
+  direction: higher_is_better
+  sources: [client_events, card_status_changes]   # partitions checked for completeness
+  calendar: [bank_holiday]                         # calendar effects relevant to this metric
+  owner: onboarding-product
+card_auth_rate:
+  cube: cube_auth_daily
+  numerator: approvals
+  denominator: attempts
+  dims: [country, bin_range, txn_type, mcc_group, three_ds, acquirer_route]
+  direction: higher_is_better
+  sources: [auth_txns]
+  calendar: [payday]
+  owner: payments-product
+kyc_pass_rate:            # stretch
+  cube: cube_funnel_daily
+  numerator: kyc_passed
+  denominator: kyc_submitted
+  dims: [country, platform, channel, kyc_vendor]
+  direction: higher_is_better
+  sources: [kyc_events]
+  calendar: [bank_holiday]
+  owner: kyc-ops

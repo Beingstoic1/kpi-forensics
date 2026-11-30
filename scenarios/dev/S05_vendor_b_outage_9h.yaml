@@ -1,0 +1,29 @@
+id: S05_vendor_b_outage_9h
+split: dev
+template: vendor_b_outage
+metric: activation_rate_48h
+incident_date: '2026-02-25'
+tier: hard
+injections:
+- type: vendor_outage
+  vendor: vendor_b
+  step: kyc_passed
+  window:
+    start: 2026-02-25T08:00
+    end: 2026-02-25T17:00
+context_events:
+- source: vendor_incident
+  ts: 2026-02-25T08:05
+  vendor: vendor_b
+  note: Document verification API returning 503 for a subset of requests
+- source: deploy
+  ts: 2026-02-24T09:00
+  platform: ios
+  version: '7.4'
+  note: 'Card order flow: delivery address autocomplete; minor accessibility fixes'
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - kyc_vendor: vendor_b
+  explained_share: null
+  action_keyword: escalate_vendor

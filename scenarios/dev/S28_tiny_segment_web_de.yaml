@@ -1,0 +1,27 @@
+id: S28_tiny_segment_web_de
+split: dev
+template: tiny_segment
+metric: activation_rate_48h
+incident_date: '2026-03-03'
+tier: hard
+injections:
+- type: rate_multiplier
+  step: kyc_submitted
+  filter:
+    platform: web
+    country: DE
+  magnitude: 0.02
+  window:
+    start: '2026-03-03'
+    end: '2026-03-03'
+context_events:
+- source: experiment
+  ts: 2026-03-02T00:00
+  note: Referral reward GBP 20 vs GBP 10, 50%
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - platform: web
+    country: DE
+  explained_share: null
+  action_keyword: rollback_or_hotfix

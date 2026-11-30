@@ -1,0 +1,37 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync
+      - name: lint
+        run: uv run ruff check src tests scripts && uv run ruff format --check src tests scripts
+      - name: types
+        run: uv run mypy
+      - name: tests (with coverage gate on the math modules)
+        run: >
+          uv run pytest -q
+          --cov=kf.decompose --cov=kf.detect --cov=kf.triage --cov=kf.ledger
+          --cov-fail-under=85
+      - name: null calibration
+        run: uv run kf calibrate
+      - name: offline eval (replay mode) + hard gates
+        run: uv run kf eval --split dev
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build

@@ -1,0 +1,51 @@
+# Dimensions, allowed values, hierarchies and owner routing (SPEC §6.8).
+dimensions:
+  country:        {values: [UK, IE, DE, FR], owner: regional-ops}
+  platform:       {values: [ios, android, web], owner: mobile-platform}
+  app_version:    {values: ["7.0", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6",
+                            "5.0", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "n/a"],
+                   owner: mobile-platform, mix_eligible: false}
+  channel:        {values: [organic, paid_social, referral, app_store_search, partner], owner: growth-marketing}
+  device_tier:    {values: [low, mid, high, n/a], owner: mobile-platform}
+  kyc_vendor:     {values: [vendor_a, vendor_b], owner: kyc-ops}
+  bin_range:      {values: [BIN_R1, BIN_R2, BIN_R3, BIN_R4, BIN_R5, BIN_R6], owner: payments-issuing}
+  txn_type:       {values: [pos, online, atm], owner: payments-processing}
+  mcc_group:      {values: [grocery, dining, travel, retail, digital], owner: payments-processing}
+  three_ds:       {values: [y, n, n/a], owner: payments-3ds}
+  acquirer_route: {values: [route_1, route_2], owner: payments-processing}
+
+# mix_eligible: false = the dim's traffic share moves for structural reasons (release rollouts),
+# so a mix effect in it is never a growth/marketing MIX_SHIFT (decision rule 5).
+
+# child dim -> parent dim, with the value map. A set of children covering a whole
+# parent collapses to the parent (parsimony); filters are normalised with implied parents.
+hierarchies:
+  app_version:
+    parent: platform
+    map: {"7.0": ios, "7.1": ios, "7.2": ios, "7.3": ios, "7.4": ios, "7.5": ios, "7.6": ios,
+          "5.0": android, "5.1": android, "5.2": android, "5.3": android, "5.4": android,
+          "5.5": android, "5.6": android, "n/a": web}
+  country:
+    parent: kyc_vendor
+    map: {UK: vendor_a, IE: vendor_a, DE: vendor_b, FR: vendor_b}
+
+# owners of each funnel step (used for RATE_CHANGE_BROAD routing)
+step_owners:
+  kyc_submitted/signups: onboarding-product
+  kyc_passed/kyc_submitted: kyc-ops
+  card_ordered/kyc_passed: cards-product
+  activated_48h_client/card_ordered: cards-product
+
+# action routing by owner dimension for localized causes
+action_keywords:
+  app_version: rollback_or_hotfix
+  platform: rollback_or_hotfix
+  device_tier: rollback_or_hotfix
+  kyc_vendor: escalate_vendor
+  country: escalate_regional_ops
+  channel: alert_growth
+  bin_range: escalate_issuer
+  txn_type: escalate_payments
+  mcc_group: escalate_payments
+  three_ds: escalate_vendor
+  acquirer_route: escalate_vendor

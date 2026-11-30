@@ -1,0 +1,13 @@
+{
+  "n_days": 200,
+  "expected_rate": 0.002699796063260207,
+  "ci95_count": [
+    0,
+    2
+  ],
+  "z_alerts": 2,
+  "z_alert_rate": 0.01,
+  "cusum_alarms": 0,
+  "full_alert_rate": 0.01,
+  "inside_ci": true
+}

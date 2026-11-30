@@ -1,0 +1,18 @@
+id: S20_bank_holiday_ie_feb
+split: dev
+template: bank_holiday_dip
+metric: activation_rate_48h
+incident_date: '2026-02-02'
+tier: hard
+injections:
+- type: calendar
+  date: '2026-02-02'
+context_events:
+- source: experiment
+  ts: 2026-02-02T00:00
+  note: KYC intro screen experiment at 10%
+expected:
+  class: CALENDAR_EXPECTED
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

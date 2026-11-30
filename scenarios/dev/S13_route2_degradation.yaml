@@ -1,0 +1,25 @@
+id: S13_route2_degradation
+split: dev
+template: acquirer_route_degradation
+metric: card_auth_rate
+incident_date: '2026-03-19'
+tier: easy
+injections:
+- type: auth_decline_spike
+  code: '91'
+  filter:
+    acquirer_route: route_2
+  magnitude: 0.07
+  window:
+    start: '2026-03-19'
+    end: '2026-03-19'
+context_events:
+- source: experiment
+  ts: 2026-03-09T00:00
+  note: 3DS frictionless flag on low-value online txns, 5%
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - acquirer_route: route_2
+  explained_share: null
+  action_keyword: escalate_vendor

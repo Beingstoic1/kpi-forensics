@@ -1,0 +1,29 @@
+id: S03_android_kyc_crash_5_2
+split: dev
+template: android_version_kyc_crash
+metric: activation_rate_48h
+incident_date: '2026-02-07'
+tier: medium
+injections:
+- type: rate_multiplier
+  step: kyc_submitted
+  filter:
+    platform: android
+    app_version: '5.2'
+  magnitude: 0.1
+  window:
+    start: '2026-02-07'
+    end: '2026-02-08'
+context_events:
+- source: deploy
+  ts: 2026-02-03T09:00
+  platform: android
+  version: '5.2'
+  note: New KYC SDK (document capture v2); camera permission prompt moved
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - platform: android
+    app_version: '5.2'
+  explained_share: null
+  action_keyword: rollback_or_hotfix

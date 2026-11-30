@@ -1,0 +1,21 @@
+id: S21_gradual_drift_kyc_passed
+split: dev
+template: gradual_drift
+metric: activation_rate_48h
+incident_date: '2026-03-23'
+tier: hard
+injections:
+- type: gradual_drift
+  step: kyc_passed
+  start: '2026-03-02'
+  days: 21
+  total_logit: -0.7
+context_events:
+- source: experiment
+  ts: 2026-03-02T00:00
+  note: Referral reward GBP 20 vs GBP 10, 50%
+expected:
+  class: RATE_CHANGE_BROAD
+  root_segments: []
+  explained_share: null
+  action_keyword: escalate_product_owner

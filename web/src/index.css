@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ev {
+  @apply relative cursor-help border-b border-dotted border-indigo-400 font-medium tabular-nums text-zinc-900;
+}
+.ev:hover,
+.ev:focus {
+  @apply bg-indigo-50 outline-none;
+}

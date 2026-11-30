@@ -1,0 +1,32 @@
+id: S07_paid_social_burst_uk
+split: dev
+template: paid_social_burst
+metric: activation_rate_48h
+incident_date: '2026-03-12'
+tier: medium
+injections:
+- type: traffic_mix
+  filter:
+    channel: paid_social
+    country: UK
+  magnitude: 1.6
+  window:
+    start: '2026-03-12'
+    end: '2026-03-12'
+context_events:
+- source: campaign
+  ts: 2026-03-09T00:00
+  channel: paid_social
+  country: UK
+  note: 'Creator burst: student segment, TikTok + Reels, GBP 22k/day'
+- source: deploy
+  ts: 2026-03-10T09:00
+  platform: ios
+  version: '7.5'
+  note: Savings pots redesign; analytics SDK 4.0.2 patch
+expected:
+  class: MIX_SHIFT
+  root_segments:
+  - channel: paid_social
+  explained_share: null
+  action_keyword: alert_growth

@@ -1,0 +1,20 @@
+id: S19_bank_holiday_ie_mar
+split: dev
+template: bank_holiday_dip
+metric: activation_rate_48h
+incident_date: '2026-03-17'
+tier: medium
+injections:
+- type: calendar
+  date: '2026-03-17'
+context_events:
+- source: deploy
+  ts: 2026-03-17T09:00
+  platform: android
+  version: '5.5'
+  note: Biometric login on Android 15; KYC selfie capture tweaks
+expected:
+  class: CALENDAR_EXPECTED
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

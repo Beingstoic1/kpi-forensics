@@ -1,0 +1,23 @@
+id: S22_gradual_drift_kyc_submitted
+split: dev
+template: gradual_drift
+metric: activation_rate_48h
+incident_date: '2026-03-09'
+tier: hard
+injections:
+- type: gradual_drift
+  step: kyc_submitted
+  start: '2026-02-16'
+  days: 21
+  total_logit: -0.6
+context_events:
+- source: deploy
+  ts: 2026-02-17T09:00
+  platform: android
+  version: '5.3'
+  note: Referral screen redesign; Kotlin 2.1 migration
+expected:
+  class: RATE_CHANGE_BROAD
+  root_segments: []
+  explained_share: null
+  action_keyword: escalate_product_owner

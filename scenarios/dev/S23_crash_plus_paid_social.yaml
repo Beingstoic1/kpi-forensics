@@ -1,0 +1,44 @@
+id: S23_crash_plus_paid_social
+split: dev
+template: crash_plus_burst
+metric: activation_rate_48h
+incident_date: '2026-03-21'
+tier: medium
+injections:
+- type: multi
+  injections:
+  - type: rate_multiplier
+    step: kyc_submitted
+    filter:
+      platform: android
+      app_version: '5.5'
+    magnitude: 0.05
+    window:
+      start: '2026-03-21'
+      end: '2026-03-21'
+  - type: traffic_mix
+    filter:
+      channel: paid_social
+    magnitude: 1.5
+    window:
+      start: '2026-03-21'
+      end: '2026-03-21'
+context_events:
+- source: deploy
+  ts: 2026-03-17T09:00
+  platform: android
+  version: '5.5'
+  note: Biometric login on Android 15; KYC selfie capture tweaks
+- source: campaign
+  ts: 2026-03-18T00:00
+  channel: paid_social
+  country: ALL
+  note: Easter travel burst, broad lookalikes
+expected:
+  class: MULTI_CAUSE
+  root_segments:
+  - platform: android
+    app_version: '5.5'
+  - channel: paid_social
+  explained_share: null
+  action_keyword: escalate_owners

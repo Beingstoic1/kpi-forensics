@@ -1,0 +1,23 @@
+id: S27_pure_noise_with_deploy
+split: dev
+template: pure_noise
+metric: activation_rate_48h
+incident_date: '2026-03-04'
+tier: hard
+injections:
+- type: none
+context_events:
+- source: deploy
+  ts: 2026-03-03T09:00
+  platform: android
+  version: '5.4'
+  note: 'Card order flow: delivery address autocomplete; crash fix on Pixel 8'
+- source: vendor_incident
+  ts: 2026-03-04T03:00
+  vendor: vendor_a
+  note: Scheduled maintenance completed
+expected:
+  class: NO_ANOMALY
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

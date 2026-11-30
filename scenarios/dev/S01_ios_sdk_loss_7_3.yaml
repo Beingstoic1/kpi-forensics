@@ -1,0 +1,32 @@
+id: S01_ios_sdk_loss_7_3
+split: dev
+template: ios_sdk_client_event_loss
+metric: activation_rate_48h
+incident_date: '2026-02-15'
+tier: medium
+injections:
+- type: drop_client_event
+  event: card_activated
+  filter:
+    platform: ios
+    app_version: '7.3'
+  magnitude: 0.6
+  window:
+    start: '2026-02-14'
+    end: '2026-02-16'
+context_events:
+- source: deploy
+  ts: 2026-02-10T09:00
+  platform: ios
+  version: '7.3'
+  note: Analytics SDK 3.9 to 4.0; onboarding copy refresh
+- source: experiment
+  ts: 2026-02-09T00:00
+  note: Weekly spending digest push experiment at 30%
+expected:
+  class: INSTRUMENTATION
+  root_segments:
+  - platform: ios
+    app_version: '7.3'
+  explained_share: null
+  action_keyword: fix_tracking

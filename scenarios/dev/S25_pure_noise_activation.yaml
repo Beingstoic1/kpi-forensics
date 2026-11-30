@@ -1,0 +1,19 @@
+id: S25_pure_noise_activation
+split: dev
+template: pure_noise
+metric: activation_rate_48h
+incident_date: '2026-02-18'
+tier: hard
+injections:
+- type: none
+context_events:
+- source: deploy
+  ts: 2026-02-17T09:00
+  platform: android
+  version: '5.3'
+  note: Referral screen redesign; Kotlin 2.1 migration
+expected:
+  class: NO_ANOMALY
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

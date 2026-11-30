@@ -1,0 +1,44 @@
+# Deterministic-engine thresholds. Values marked [spec] are copied from SPEC §6 and must not be
+# relaxed to make a test pass. Values marked [plan] fill gaps the spec leaves open (see PLAN.md).
+completeness:
+  min_ratio: 0.90            # [spec] §6.1
+  history_weeks: 4           # [spec] d-7..d-28
+anomaly:
+  baseline_weeks: 4          # [spec] same weekday, prior 4 weeks
+  min_baseline_points: 2     # [plan] fewer usable weeks -> no baseline
+  residual_window_days: 28   # [spec]
+  mad_scale: 1.4826          # [spec]
+  z_threshold: 3.0           # [spec]
+  min_rel_change: 0.01       # [spec]
+  cusum_k: 0.5               # [spec]
+  cusum_h: 5.0               # [spec]
+calendar:
+  pre_payday_days: 5         # [plan] §4.4 code-51 effect spans 5 days, wider than the ±1 rule
+  post_payday_days: 1        # [spec] ±1 day of payday
+  band_noise_sigmas: 3.0     # [plan] historical band = [min, max] of prior same-type moves ± 3σ
+reconcile:
+  gap_sigmas: 3.0            # [spec] §6.4
+  concentration: 0.70        # [spec]
+adtributor:
+  t_eep: 0.10                # [spec] §6.7
+  t_ep: 0.67                 # [spec]
+  pair_ep_tolerance: 0.05    # [plan] "explains at least as much" allows sampling noise
+decision:
+  mix_share: 0.60            # [spec] §6.8 rule 5
+  flat_sigmas: 2.0           # [spec]
+  multi_min_share: 0.25      # [spec] rule 6
+  multi_residual_sigmas: 2.0 # [plan] a second cause must leave a significant residual
+  min_lift: 1.5              # [plan] a cause explains disproportionately more than its users
+  localized_min_share: 0.50  # [spec] rule 7
+  localized_max_users: 0.30  # [spec]
+  rate_dominates: 0.50       # [plan] rule 8 "rate effect dominates" = rate/ΔM ≥ 0.5 in every dim
+confidence:
+  high_share: 0.80           # [spec]
+  high_surprise_ratio: 1.5   # [spec]
+  medium_share: 0.50         # [spec]
+hypothesis:
+  min_share: 0.25            # [plan] a hypothesis is supported if it explains ≥25% ...
+  min_sigmas: 3.0            # [plan] ... and the segment moved by ≥3σ
+agent:
+  max_tool_calls: 12         # [spec] §7.2
+  max_memo_retries: 2        # [spec] R5

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv run *)", "Bash(uv add *)", "Bash(uv sync *)",
+      "Bash(git add *)", "Bash(git commit *)", "Bash(git status *)", "Bash(git diff *)",
+      "Bash(npm run *)", "Bash(npm install *)"
+    ],
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)",
+      "Read(./eval/holdout/**)", "Edit(./eval/holdout/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/py-lint.sh" }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "bash .claude/hooks/stop-tests.sh" }]
+      }
+    ]
+  }
+}

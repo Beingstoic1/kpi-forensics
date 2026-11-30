@@ -1,0 +1,17 @@
+id: S26_pure_noise_auth
+split: dev
+template: pure_noise
+metric: card_auth_rate
+incident_date: '2026-03-11'
+tier: hard
+injections:
+- type: none
+context_events:
+- source: experiment
+  ts: 2026-03-09T00:00
+  note: 3DS frictionless flag on low-value online txns, 5%
+expected:
+  class: NO_ANOMALY
+  root_segments: []
+  explained_share: null
+  action_keyword: ignore

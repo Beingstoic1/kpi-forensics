@@ -1,0 +1,17 @@
+id: S16_late_partition_auth
+split: dev
+template: late_partition
+metric: card_auth_rate
+incident_date: '2026-03-13'
+tier: easy
+injections:
+- type: late_data
+  source: auth_txns
+  date: '2026-03-13'
+  completeness: 0.55
+context_events: []
+expected:
+  class: DATA_PIPELINE
+  root_segments: []
+  explained_share: null
+  action_keyword: wait_backfill

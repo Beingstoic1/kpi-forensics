@@ -1,0 +1,34 @@
+id: S04_android_kyc_crash_5_4
+split: dev
+template: android_version_kyc_crash
+metric: activation_rate_48h
+incident_date: '2026-03-08'
+tier: medium
+injections:
+- type: rate_multiplier
+  step: kyc_passed
+  filter:
+    platform: android
+    app_version: '5.4'
+  magnitude: 0.05
+  window:
+    start: '2026-03-07'
+    end: '2026-03-09'
+context_events:
+- source: deploy
+  ts: 2026-03-03T09:00
+  platform: android
+  version: '5.4'
+  note: 'Card order flow: delivery address autocomplete; crash fix on Pixel 8'
+- source: campaign
+  ts: 2026-03-02T00:00
+  channel: paid_social
+  country: FR
+  note: FR launch retargeting, GBP 2k/day
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - platform: android
+    app_version: '5.4'
+  explained_share: null
+  action_keyword: rollback_or_hotfix

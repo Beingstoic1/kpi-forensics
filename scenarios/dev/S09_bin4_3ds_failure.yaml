@@ -1,0 +1,35 @@
+id: S09_bin4_3ds_failure
+split: dev
+template: bin_3ds_failure
+metric: card_auth_rate
+incident_date: '2026-03-05'
+tier: medium
+injections:
+- type: auth_decline_spike
+  code: '05'
+  filter:
+    bin_range: BIN_R4
+    txn_type: online
+    three_ds: y
+  magnitude: 0.5
+  window:
+    start: '2026-03-05'
+    end: '2026-03-05'
+context_events:
+- source: experiment
+  ts: 2026-03-02T00:00
+  note: Round-ups default on, 20% allocation
+- source: deploy
+  ts: 2026-03-03T09:00
+  platform: android
+  version: '5.4'
+  note: 'Card order flow: delivery address autocomplete'
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - bin_range: BIN_R4
+    three_ds: y
+  - bin_range: BIN_R4
+    txn_type: online
+  explained_share: null
+  action_keyword: escalate_issuer

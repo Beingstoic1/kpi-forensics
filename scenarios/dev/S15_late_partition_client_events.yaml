@@ -1,0 +1,22 @@
+id: S15_late_partition_client_events
+split: dev
+template: late_partition
+metric: activation_rate_48h
+incident_date: '2026-03-24'
+tier: easy
+injections:
+- type: late_data
+  source: client_events
+  date: '2026-03-24'
+  completeness: 0.6
+context_events:
+- source: deploy
+  ts: 2026-03-24T09:00
+  platform: ios
+  version: '7.6'
+  note: Push notification preferences; dark mode polish
+expected:
+  class: DATA_PIPELINE
+  root_segments: []
+  explained_share: null
+  action_keyword: wait_backfill

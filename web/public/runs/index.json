@@ -1,0 +1,314 @@
+[
+ {
+  "id": "S01_ios_sdk_loss_7_3",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-15",
+  "class": "INSTRUMENTATION",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.08781417881709204,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "e6db49d8224e8939",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-15",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The drop is a tracking artefact: client events went missing while the server ledger held steady. Top segment: platform=ios \u00d7 app_version=7.3, explaining {{ev:0010}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0010",
+    "label": "share of move that is a tracking artefact",
+    "value": 1.7611219242345824,
+    "unit": "pct",
+    "formula": "(client_d - server_d(1-\u1e21))/den_d / \u0394x",
+    "inputs_hash": "e6db49d8224e8939",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-15",
+     "seed": 42
+    },
+    "sql_or_code_ref": "kf.triage.reconcile:reconcile",
+    "created_by_tool": "reconcile_client_server"
+   }
+  ]
+ },
+ {
+  "id": "S04_android_kyc_crash_5_4",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-08",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.12561347015343768,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "8b33a2e03fef7c4d",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-08",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: app_version=5.4, explaining {{ev:0185}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "app_version=5.4 explained share",
+    "value": 1.033450751200936,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "d02cb72b6a3c9cff",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-08",
+     "seed": 42,
+     "segment": {
+      "app_version": "5.4"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ]
+ },
+ {
+  "id": "S29_distractor_deploy_vendor",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-19",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.1373498201233895,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "aea97babdb6960ad",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-19",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: kyc_vendor=vendor_b, explaining {{ev:0185}} of the move.",
+  "owner": "kyc-ops",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "kyc_vendor=vendor_b explained share",
+    "value": 1.1509524933169608,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "9efab0008c7e9059",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-19",
+     "seed": 42,
+     "segment": {
+      "kyc_vendor": "vendor_b"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ]
+ },
+ {
+  "id": "S07_paid_social_burst_uk",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-12",
+  "class": "MIX_SHIFT",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.11909116175195997,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "ecdc6b7c7c7326b2",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-12",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "Segment rates held; the aggregate moved because traffic mix shifted. Top segment: channel=paid_social, explaining {{ev:0185}} of the move.",
+  "owner": "growth-marketing",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "channel=paid_social explained share",
+    "value": 0.580384219805202,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "7faf70d22bdf9194",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-12",
+     "seed": 42,
+     "segment": {
+      "channel": "paid_social"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ]
+ },
+ {
+  "id": "S09_bin4_3ds_failure",
+  "metric": "card_auth_rate",
+  "date": "2026-03-05",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.0105130384665189,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "18adb2504bba3c13",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-03-05",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: bin_range=BIN_R4 \u00d7 three_ds=y, explaining {{ev:0173}} of the move.",
+  "owner": "payments-issuing",
+  "evidence": [
+   {
+    "ev_id": "0173",
+    "label": "bin_range=BIN_R4 \u00d7 three_ds=y explained share",
+    "value": 1.4905191735671357,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "932999cf63ca9747",
+    "inputs": {
+     "metric": "card_auth_rate",
+     "date": "2026-03-05",
+     "seed": 42,
+     "segment": {
+      "bin_range": "BIN_R4",
+      "three_ds": "y"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ]
+ },
+ {
+  "id": "S11_prepayday_51_mar",
+  "metric": "card_auth_rate",
+  "date": "2026-03-30",
+  "class": "CALENDAR_EXPECTED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.019584307956032332,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "90c5ae4d70d7bbc8",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-03-30",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move matches the usual calendar effect for this day.",
+  "owner": "payments-product",
+  "evidence": []
+ },
+ {
+  "id": "S15_late_partition_client_events",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-24",
+  "class": "DATA_PIPELINE",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.41576317543246843,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "3214494fdce6581b",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-24",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move is a data artefact (incomplete partition or immature cohort), not a product change.",
+  "owner": "data-platform",
+  "evidence": []
+ },
+ {
+  "id": "S24_crash_plus_vendor",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-28",
+  "class": "MULTI_CAUSE",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.3615137522203283,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "65594e244235edb6",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-28",
+    "seed": 42
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "More than one independent cause moved the metric. Top segment: kyc_vendor=vendor_b, explaining {{ev:0185}} of the move.",
+  "owner": "kyc-ops, mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "kyc_vendor=vendor_b explained share",
+    "value": 0.743272870575358,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "7e9ade506e25a471",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-28",
+     "seed": 42,
+     "segment": {
+      "kyc_vendor": "vendor_b"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ]
+ }
+]

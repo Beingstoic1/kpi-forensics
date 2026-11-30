@@ -1,0 +1,27 @@
+id: S14_route2_degradation_small
+split: dev
+template: acquirer_route_degradation
+metric: card_auth_rate
+incident_date: '2026-02-17'
+tier: medium
+injections:
+- type: auth_decline_spike
+  code: '91'
+  filter:
+    acquirer_route: route_2
+  magnitude: 0.05
+  window:
+    start: '2026-02-17'
+    end: '2026-02-17'
+context_events:
+- source: deploy
+  ts: 2026-02-17T09:00
+  platform: android
+  version: '5.3'
+  note: Referral screen redesign; Kotlin 2.1 migration
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - acquirer_route: route_2
+  explained_share: null
+  action_keyword: escalate_vendor

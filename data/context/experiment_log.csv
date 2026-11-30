@@ -1,0 +1,13 @@
+event_id,start,end,surface,allocation,primary_metric,owner,description
+EXP-00,2026-01-12,2026-01-26,onboarding_welcome,50%,kyc_submitted_rate,growth,Welcome carousel: 3 slides vs 1
+EXP-01,2026-01-19,2026-02-09,card_order,20%,card_ordered_rate,cards,Metal card upsell banner
+EXP-02,2026-01-26,2026-02-16,pricing_page,50%,plan_upgrade_rate,monetisation,Annual plan anchor price
+EXP-03,2026-02-02,2026-02-23,kyc_intro,10%,kyc_submitted_rate,onboarding,"Explain why ID is needed, before the camera"
+EXP-04,2026-02-09,2026-03-02,push_reactivation,30%,dau,engagement,Weekly spending digest push
+EXP-05,2026-02-16,2026-03-09,card_activation,50%,activation_rate_48h,cards,Activation reminder email at 24h
+EXP-06,2026-02-23,2026-03-16,savings,20%,pots_created,savings,Round-ups default on
+EXP-07,2026-03-02,2026-03-23,referral,50%,referral_signups,growth,Referral reward GBP 20 vs GBP 10
+EXP-08,2026-03-09,2026-03-30,checkout_3ds,5%,card_auth_rate,payments,3DS frictionless flag on low-value online txns
+EXP-09,2026-03-16,2026-04-04,home_feed,50%,dau,engagement,Ranked home feed
+EXP-10,2026-03-23,2026-04-04,onboarding_selfie,10%,kyc_passed_rate,onboarding,Selfie liveness: passive check
+EXP-11,2026-03-30,2026-04-04,card_controls,50%,card_auth_rate,payments,Online payments toggle in card settings

@@ -1,0 +1,29 @@
+id: S29_distractor_deploy_vendor
+split: dev
+template: distractor_deploy
+metric: activation_rate_48h
+incident_date: '2026-03-19'
+tier: hard
+injections:
+- type: vendor_outage
+  vendor: vendor_b
+  step: kyc_passed
+  window:
+    start: 2026-03-19T05:00
+    end: 2026-03-19T19:00
+context_events:
+- source: deploy
+  ts: 2026-03-19T09:00
+  platform: android
+  version: '5.5'
+  note: Staged rollout to 50%; KYC selfie capture tweaks
+- source: vendor_incident
+  ts: 2026-03-19T05:30
+  vendor: vendor_b
+  note: Elevated error rates on liveness endpoint
+expected:
+  class: RATE_CHANGE_LOCALIZED
+  root_segments:
+  - kyc_vendor: vendor_b
+  explained_share: null
+  action_keyword: escalate_vendor

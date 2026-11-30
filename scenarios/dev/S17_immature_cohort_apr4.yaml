@@ -1,0 +1,14 @@
+id: S17_immature_cohort_apr4
+split: dev
+template: immature_cohort
+metric: activation_rate_48h
+incident_date: '2026-04-04'
+tier: easy
+injections:
+- type: none
+context_events: []
+expected:
+  class: DATA_PIPELINE
+  root_segments: []
+  explained_share: null
+  action_keyword: wait_backfill

@@ -1,0 +1,34 @@
+id: S02_ios_sdk_loss_7_5
+split: dev
+template: ios_sdk_client_event_loss
+metric: activation_rate_48h
+incident_date: '2026-03-18'
+tier: easy
+injections:
+- type: drop_client_event
+  event: card_activated
+  filter:
+    platform: ios
+    app_version: '7.5'
+  magnitude: 0.5
+  window:
+    start: '2026-03-18'
+    end: '2026-03-19'
+context_events:
+- source: deploy
+  ts: 2026-03-10T09:00
+  platform: ios
+  version: '7.5'
+  note: Savings pots redesign; analytics SDK 4.0.2 patch
+- source: deploy
+  ts: 2026-03-17T09:00
+  platform: android
+  version: '5.5'
+  note: Biometric login on Android 15; KYC selfie capture tweaks
+expected:
+  class: INSTRUMENTATION
+  root_segments:
+  - platform: ios
+    app_version: '7.5'
+  explained_share: null
+  action_keyword: fix_tracking

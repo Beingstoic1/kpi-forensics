@@ -1,0 +1,42 @@
+id: S24_crash_plus_vendor
+split: dev
+template: crash_plus_burst
+metric: activation_rate_48h
+incident_date: '2026-02-28'
+tier: hard
+injections:
+- type: multi
+  injections:
+  - type: rate_multiplier
+    step: card_ordered
+    filter:
+      platform: ios
+      app_version: '7.4'
+    magnitude: 0.15
+    window:
+      start: '2026-02-28'
+      end: '2026-02-28'
+  - type: vendor_outage
+    vendor: vendor_b
+    step: kyc_passed
+    window:
+      start: 2026-02-28T00:00
+      end: 2026-02-28T23:00
+context_events:
+- source: deploy
+  ts: 2026-02-24T09:00
+  platform: ios
+  version: '7.4'
+  note: 'Card order flow: delivery address autocomplete'
+- source: vendor_incident
+  ts: 2026-02-28T00:10
+  vendor: vendor_b
+  note: Identity checks failing for DE and FR customers
+expected:
+  class: MULTI_CAUSE
+  root_segments:
+  - platform: ios
+    app_version: '7.4'
+  - kyc_vendor: vendor_b
+  explained_share: null
+  action_keyword: escalate_owners
