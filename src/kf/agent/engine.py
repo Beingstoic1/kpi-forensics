@@ -14,11 +14,11 @@ import pandas as pd
 
 from kf import config
 from kf.agent import models as M
+from kf.datasets.base import DataSource
 from kf.decompose import core as dc
 from kf.detect import anomaly as an
 from kf.detect import completeness as comp
 from kf.engine_config import cfg
-from kf.generator.world import World
 from kf.ledger.evidence import Ledger, Unit
 from kf.metrics import registry as reg
 from kf.triage import calendar as cal
@@ -62,7 +62,7 @@ def related(a: Filter, b: Filter) -> bool:
 class Investigation:
     def __init__(
         self,
-        world: World,
+        world: DataSource,
         metric: str,
         d: date,
         context_events: list[M.ContextEvent] | None = None,
@@ -71,7 +71,7 @@ class Investigation:
         self.world = world
         self.m = reg.get_metric(metric)
         self.date = d
-        self.cube = world.cube_funnel if self.m.cube == "cube_funnel_daily" else world.cube_auth
+        self.cube = world.cube(self.m.cube)
         self.dates = [world.start + timedelta(days=i) for i in range(world.days)]
         self.i = (d - world.start).days
         if not 0 <= self.i < world.days:
@@ -93,7 +93,7 @@ class Investigation:
         )
 
     def _ctx(self) -> dict[str, Any]:
-        return {"metric": self.m.name, "date": str(self.date), "seed": self.world.seed}
+        return {"metric": self.m.name, "date": str(self.date), **self.world.provenance()}
 
     # ------------------------------------------------------------------ frames
     @cached_property

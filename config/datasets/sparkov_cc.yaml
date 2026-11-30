@@ -1,0 +1,29 @@
+name: sparkov-cc
+description: Simulated credit-card transactions (Kaggle kartik2112/fraud-detection), 2019-2020
+source_url: https://www.kaggle.com/datasets/kartik2112/fraud-detection
+license: CC0 1.0
+download: Download fraudTrain.csv (and optionally fraudTest.csv) into data/raw/sparkov-cc/.
+files:
+  tx: "fraudTrain.csv"
+cube: cube_sparkov_daily
+metrics: [card_fraud_rate]
+from: tx
+date: "CAST(strptime(trans_date_trans_time, '%Y-%m-%d %H:%M:%S') AS DATE)"
+dims:
+  category: "lower(category)"
+  gender: "CASE upper(gender) WHEN 'F' THEN 'female' WHEN 'M' THEN 'male' ELSE 'unknown' END"
+  region: >-
+    CASE WHEN state IN ('CT','ME','MA','NH','RI','VT','NJ','NY','PA') THEN 'northeast'
+         WHEN state IN ('IL','IN','MI','OH','WI','IA','KS','MN','MO','NE','ND','SD') THEN 'midwest'
+         WHEN state IN ('AZ','CO','ID','MT','NV','NM','UT','WY','AK','CA','HI','OR','WA') THEN 'west'
+         ELSE 'south' END
+  amount_band: >-
+    CASE WHEN CAST(amt AS DOUBLE) < 25 THEN 'micro' WHEN CAST(amt AS DOUBLE) < 50 THEN 'small'
+         WHEN CAST(amt AS DOUBLE) < 100 THEN 'medium' WHEN CAST(amt AS DOUBLE) < 250 THEN 'large'
+         ELSE 'xlarge' END
+measures:
+  txns: "count(*)"
+  frauds: "sum(CAST(is_fraud AS INTEGER))"
+partitions:
+  transactions: "count(*)"
+notes: Sparkov simulated card data (CC0).

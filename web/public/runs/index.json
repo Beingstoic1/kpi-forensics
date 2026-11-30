@@ -38,7 +38,8 @@
     "sql_or_code_ref": "kf.triage.reconcile:reconcile",
     "created_by_tool": "reconcile_client_server"
    }
-  ]
+  ],
+  "source": "synthetic"
  },
  {
   "id": "S04_android_kyc_crash_5_4",
@@ -82,7 +83,8 @@
     "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
     "created_by_tool": "localize"
    }
-  ]
+  ],
+  "source": "synthetic"
  },
  {
   "id": "S29_distractor_deploy_vendor",
@@ -126,7 +128,8 @@
     "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
     "created_by_tool": "localize"
    }
-  ]
+  ],
+  "source": "synthetic"
  },
  {
   "id": "S07_paid_social_burst_uk",
@@ -170,7 +173,8 @@
     "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
     "created_by_tool": "localize"
    }
-  ]
+  ],
+  "source": "synthetic"
  },
  {
   "id": "S09_bin4_3ds_failure",
@@ -215,7 +219,8 @@
     "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
     "created_by_tool": "localize"
    }
-  ]
+  ],
+  "source": "synthetic"
  },
  {
   "id": "S11_prepayday_51_mar",
@@ -240,7 +245,8 @@
   },
   "tldr": "The move matches the usual calendar effect for this day.",
   "owner": "payments-product",
-  "evidence": []
+  "evidence": [],
+  "source": "synthetic"
  },
  {
   "id": "S15_late_partition_client_events",
@@ -265,7 +271,8 @@
   },
   "tldr": "The move is a data artefact (incomplete partition or immature cohort), not a product change.",
   "owner": "data-platform",
-  "evidence": []
+  "evidence": [],
+  "source": "synthetic"
  },
  {
   "id": "S24_crash_plus_vendor",
@@ -309,6 +316,786 @@
     "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
     "created_by_tool": "localize"
    }
-  ]
+  ],
+  "source": "synthetic"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-02-02",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-02",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.1521860578537414,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "a6615caae3a668fe",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-02",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: country=IE, explaining {{ev:0185}} of the move.",
+  "owner": "regional-ops",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "country=IE explained share",
+    "value": 0.8558273086453982,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "da993586d6873250",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-02",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "country": "IE"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-02-14",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-14",
+  "class": "INSTRUMENTATION",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.14319379812657837,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "1d23bb1ccf21bda0",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-14",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The drop is a tracking artefact: client events went missing while the server ledger held steady. Top segment: platform=ios \u00d7 app_version=7.3, explaining {{ev:0010}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0010",
+    "label": "share of move that is a tracking artefact",
+    "value": 1.082572036113075,
+    "unit": "pct",
+    "formula": "(client_d - server_d(1-\u1e21))/den_d / \u0394x",
+    "inputs_hash": "1d23bb1ccf21bda0",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-14",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067"
+    },
+    "sql_or_code_ref": "kf.triage.reconcile:reconcile",
+    "created_by_tool": "reconcile_client_server"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-02-15",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-15",
+  "class": "INSTRUMENTATION",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.08781417881709204,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "f4410c14095e6bff",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-15",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The drop is a tracking artefact: client events went missing while the server ledger held steady. Top segment: platform=ios \u00d7 app_version=7.3, explaining {{ev:0010}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0010",
+    "label": "share of move that is a tracking artefact",
+    "value": 1.7611219242345824,
+    "unit": "pct",
+    "formula": "(client_d - server_d(1-\u1e21))/den_d / \u0394x",
+    "inputs_hash": "f4410c14095e6bff",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-15",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067"
+    },
+    "sql_or_code_ref": "kf.triage.reconcile:reconcile",
+    "created_by_tool": "reconcile_client_server"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-02-16",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-16",
+  "class": "INSTRUMENTATION",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.11796099473738515,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "95ab21c67a04b31f",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-16",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The drop is a tracking artefact: client events went missing while the server ledger held steady. Top segment: platform=ios \u00d7 app_version=7.3, explaining {{ev:0010}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0010",
+    "label": "share of move that is a tracking artefact",
+    "value": 1.0915675260903241,
+    "unit": "pct",
+    "formula": "(client_d - server_d(1-\u1e21))/den_d / \u0394x",
+    "inputs_hash": "95ab21c67a04b31f",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-16",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067"
+    },
+    "sql_or_code_ref": "kf.triage.reconcile:reconcile",
+    "created_by_tool": "reconcile_client_server"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-02-28",
+  "metric": "activation_rate_48h",
+  "date": "2026-02-28",
+  "class": "MULTI_CAUSE",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.35637150189195893,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "e18248fbfcbf0b12",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-02-28",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "More than one independent cause moved the metric. Top segment: kyc_vendor=vendor_b, explaining {{ev:0185}} of the move.",
+  "owner": "kyc-ops, mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "kyc_vendor=vendor_b explained share",
+    "value": 0.7961888968128225,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "b766b14bb5f40219",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-02-28",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "kyc_vendor": "vendor_b"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-03-09",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-09",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.15434518659663884,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "792f9a192ba8dde8",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-09",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: app_version=5.4, explaining {{ev:0185}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "app_version=5.4 explained share",
+    "value": 1.046620158287862,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "ed99320a10f07868",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-09",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "app_version": "5.4"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-03-24",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-24",
+  "class": "DATA_PIPELINE",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.41576317543246843,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "ca9fb1b0604d88af",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-24",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move is a data artefact (incomplete partition or immature cohort), not a product change.",
+  "owner": "data-platform",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-04-03",
+  "metric": "activation_rate_48h",
+  "date": "2026-04-03",
+  "class": "DATA_PIPELINE",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.9162109379210146,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "267b642bee48af43",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-04-03",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move is a data artefact (incomplete partition or immature cohort), not a product change.",
+  "owner": "data-platform",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-04-04",
+  "metric": "activation_rate_48h",
+  "date": "2026-04-04",
+  "class": "DATA_PIPELINE",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.7379505428541242,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "9e55f899008c9e21",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-04-04",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move is a data artefact (incomplete partition or immature cohort), not a product change.",
+  "owner": "data-platform",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-02-17",
+  "metric": "card_auth_rate",
+  "date": "2026-02-17",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.015539874362802698,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "34faf2d8bbfcb040",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-02-17",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: acquirer_route=route_2, explaining {{ev:0173}} of the move.",
+  "owner": "payments-processing",
+  "evidence": [
+   {
+    "ev_id": "0173",
+    "label": "acquirer_route=route_2 explained share",
+    "value": 0.7355896433068143,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "e38ab6d527733c1d",
+    "inputs": {
+     "metric": "card_auth_rate",
+     "date": "2026-02-17",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "acquirer_route": "route_2"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-02-21",
+  "metric": "card_auth_rate",
+  "date": "2026-02-21",
+  "class": "RATE_CHANGE_BROAD",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.005394482501211318,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "55c797277b7a81f2",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-02-21",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change spread across segments, with no single segment responsible.",
+  "owner": "payments-product",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-02-25",
+  "metric": "card_auth_rate",
+  "date": "2026-02-25",
+  "class": "CALENDAR_EXPECTED",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.016469252111858162,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "776e6065aa122922",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-02-25",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move matches the usual calendar effect for this day.",
+  "owner": "payments-product",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-02-26",
+  "metric": "card_auth_rate",
+  "date": "2026-02-26",
+  "class": "CALENDAR_EXPECTED",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.01448904266127001,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "613dc761dd677cfb",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-02-26",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move matches the usual calendar effect for this day.",
+  "owner": "payments-product",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-02-28",
+  "metric": "card_auth_rate",
+  "date": "2026-02-28",
+  "class": "CALENDAR_EXPECTED",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.0024766802561848266,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "e3eaea216b4a7671",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-02-28",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move matches the usual calendar effect for this day.",
+  "owner": "payments-product",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-03-05",
+  "metric": "card_auth_rate",
+  "date": "2026-03-05",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.0105130384665189,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "e89f5eb0652e5415",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-03-05",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: bin_range=BIN_R4 \u00d7 three_ds=y, explaining {{ev:0173}} of the move.",
+  "owner": "payments-issuing",
+  "evidence": [
+   {
+    "ev_id": "0173",
+    "label": "bin_range=BIN_R4 \u00d7 three_ds=y explained share",
+    "value": 1.4905191735671357,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "aadc71afe21f149d",
+    "inputs": {
+     "metric": "card_auth_rate",
+     "date": "2026-03-05",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "bin_range": "BIN_R4",
+      "three_ds": "y"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-03-29",
+  "metric": "card_auth_rate",
+  "date": "2026-03-29",
+  "class": "CALENDAR_EXPECTED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.017036301129277096,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "7e944e27f6136cc3",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-03-29",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move matches the usual calendar effect for this day.",
+  "owner": "payments-product",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_card_auth_rate_2026-03-30",
+  "metric": "card_auth_rate",
+  "date": "2026-03-30",
+  "class": "CALENDAR_EXPECTED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.019584307956032332,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "634625642e18496b",
+   "inputs": {
+    "metric": "card_auth_rate",
+    "date": "2026-03-30",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move matches the usual calendar effect for this day.",
+  "owner": "payments-product",
+  "evidence": [],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-03-06",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-06",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.09117628048493918,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "0ead2095f5d2bac0",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-06",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: platform=web, explaining {{ev:0185}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "platform=web explained share",
+    "value": 0.726250555907632,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "ada311fe7f0ef7a2",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-06",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "platform": "web"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-03-08",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-08",
+  "class": "RATE_CHANGE_LOCALIZED",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.10430422832964888,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "fc0f4cb116b24c24",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-08",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "A real rate change, concentrated in a small segment. Top segment: app_version=5.4, explaining {{ev:0185}} of the move.",
+  "owner": "mobile-platform",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "app_version=5.4 explained share",
+    "value": 1.4728279310125865,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "718f4a8df8c35086",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-08",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "app_version": "5.4"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-03-12",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-12",
+  "class": "MIX_SHIFT",
+  "confidence": "high",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.11514939028069718,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "c77d19b6984f8c83",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-12",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "Segment rates held; the aggregate moved because traffic mix shifted. Top segment: channel=paid_social, explaining {{ev:0185}} of the move.",
+  "owner": "growth-marketing",
+  "evidence": [
+   {
+    "ev_id": "0185",
+    "label": "channel=paid_social explained share",
+    "value": 0.5999103410818044,
+    "unit": "pct",
+    "formula": "EP_e = c_e/\u0394M",
+    "inputs_hash": "91a65c8425605f80",
+    "inputs": {
+     "metric": "activation_rate_48h",
+     "date": "2026-03-12",
+     "dataset": "fintech-demo",
+     "source_sha": "a7dc2c7e255bc067",
+     "segment": {
+      "channel": "paid_social"
+     }
+    },
+    "sql_or_code_ref": "kf.decompose.adtributor:element_stats",
+    "created_by_tool": "localize"
+   }
+  ],
+  "source": "fintech-demo"
+ },
+ {
+  "id": "fintech-demo_activation_rate_48h_2026-03-17",
+  "metric": "activation_rate_48h",
+  "date": "2026-03-17",
+  "class": "NO_ANOMALY",
+  "confidence": "medium",
+  "delta_rel": {
+   "ev_id": "0003",
+   "label": "relative change vs baseline",
+   "value": -0.16358284826833708,
+   "unit": "pct",
+   "formula": "(x_d - x\u0302_d)/x\u0302_d",
+   "inputs_hash": "f8ba51d23b906ef8",
+   "inputs": {
+    "metric": "activation_rate_48h",
+    "date": "2026-03-17",
+    "dataset": "fintech-demo",
+    "source_sha": "a7dc2c7e255bc067"
+   },
+   "sql_or_code_ref": "kf.detect.anomaly:analyse",
+   "created_by_tool": "get_alert"
+  },
+  "tldr": "The move is inside normal daily noise; no action needed.",
+  "owner": "onboarding-product",
+  "evidence": [],
+  "source": "fintech-demo"
  }
 ]

@@ -66,3 +66,11 @@ def test_fallback_to_template(base) -> None:  # type: ignore[no-untyped-def]
     run, memo, _ = run_llm(inv, "t", Stubborn())
     assert memo.source == "template" and memo.lint_violations == []
     assert len(run.lint_log) == 3
+
+
+def test_signed_calendar_keys_are_single_tokens() -> None:
+    # 'payday+1' is a categorical calendar key; '+' must not split it into a bare digit
+    assert lint("Calendar: payday+1; inside band: yes.", {"payday+1"}) == []
+    assert lint("Calendar: payday-1.", {"payday-1"}) == []
+    # a signed number that is not allowlisted is still a violation
+    assert [v.token for v in lint("rate fell by +5 today", {"payday+1"})] == ["+5"]

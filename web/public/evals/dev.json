@@ -1,6 +1,6 @@
 {
   "split": "dev",
-  "created": "2026-11-30T09:42:46",
+  "created": "2026-11-30T12:48:35",
   "seed": 42,
   "agents": {
     "deterministic": {
@@ -17,7 +17,7 @@
         "memo_fidelity": 1.0,
         "tool_calls_mean": 15.0,
         "tokens_mean": 0.0,
-        "seconds_mean": 0.737,
+        "seconds_mean": 0.7217,
         "by_tier": {
           "easy": {
             "n": 7,

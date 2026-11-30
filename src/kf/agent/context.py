@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -11,8 +12,10 @@ from kf import config
 from kf.agent.models import ContextEvent
 
 
-@lru_cache(maxsize=1)
-def corpus() -> tuple[ContextEvent, ...]:
+@lru_cache(maxsize=4)
+def corpus(directory: Path | None = None) -> tuple[ContextEvent, ...]:
+    """Context logs (deploys, experiments, campaigns, vendor incidents) from a directory."""
+    directory = directory or config.CONTEXT_DIR
     out: list[ContextEvent] = []
     specs = [
         ("deploy_log.csv", "deploy", "ts"),
@@ -21,7 +24,7 @@ def corpus() -> tuple[ContextEvent, ...]:
         ("vendor_incidents.csv", "vendor_incident", "ts_start"),
     ]
     for fname, src, ts_col in specs:
-        p = config.CONTEXT_DIR / fname
+        p = directory / fname
         if not p.exists():
             continue
         df = pd.read_csv(p, dtype=str).fillna("")

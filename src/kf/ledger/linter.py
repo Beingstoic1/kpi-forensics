@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from kf.ledger.renderer import PLACEHOLDER
 
-TOKEN = re.compile(r"[A-Za-z0-9_./:\-]*\d[A-Za-z0-9_./:\-]*")
+TOKEN = re.compile(r"[A-Za-z0-9_./:+\-]*\d[A-Za-z0-9_./:+\-]*")
 NUMBER_WORDS = (
     r"zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
     r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|"

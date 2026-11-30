@@ -381,6 +381,12 @@ class World:
     cube_auth: pd.DataFrame
     partitions: pd.DataFrame
 
+    def cube(self, name: str) -> pd.DataFrame:
+        return {"cube_funnel_daily": self.cube_funnel, "cube_auth_daily": self.cube_auth}[name]
+
+    def provenance(self) -> dict[str, Any]:
+        return {"seed": self.seed}
+
 
 def realize_funnel(base: BaseWorld, mods: Mods) -> dict[str, Arr]:
     gp = base.gp
@@ -410,6 +416,8 @@ def realize_funnel(base: BaseWorld, mods: Mods) -> dict[str, Arr]:
         reached = reached & ok
         tt = tt + lag[:, k]
         out[step] = reached & (tt <= gp.as_of_h)
+        out[f"{step}_h"] = np.where(out[step], tt, np.nan)  # event time, for raw exports
+    out["signup_h"] = t["signup_h"]
     out["act_time_h"] = np.where(out["card_activated"], tt, np.nan)
     server = out["card_activated"] & (tt - t["signup_h"] <= 48.0)
     keep = t["u_client"] < float(cfg["funnel"]["client_event_reliability"])
@@ -423,6 +431,7 @@ def realize_funnel(base: BaseWorld, mods: Mods) -> dict[str, Arr]:
             keep = keep & ~((d == ld.day) & (t["u_late"] >= ld.completeness))
     out["activated_48h_server"] = server
     out["activated_48h_client"] = server & keep
+    out["client_logged"] = keep  # the app SDK delivered this user's activation event
     return out
 
 

@@ -1,0 +1,363 @@
+{
+  "dataset": "fintech-demo",
+  "notes": "synthetic warehouse export, season fintech_q1_2026, seed 42",
+  "window": [
+    "2026-01-05",
+    90
+  ],
+  "summary": {
+    "incidents": 14,
+    "detected": 13,
+    "class_correct": 12,
+    "top1_mean": 1.0,
+    "alert_days": {
+      "activation_rate_48h": 27,
+      "card_auth_rate": 20
+    },
+    "unexplained_alert_days": 4,
+    "ongoing_cusum_days": 24,
+    "investigations": 21,
+    "linter_violations": 0,
+    "memo_fidelity": true
+  },
+  "incidents": [
+    {
+      "id": "S01_ios_sdk_loss_7_3",
+      "origin": "planted",
+      "metric": "activation_rate_48h",
+      "date": "2026-02-15",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "INSTRUMENTATION",
+      "predicted": "INSTRUMENTATION",
+      "class_correct": true,
+      "top_segment": {
+        "platform": "ios",
+        "app_version": "7.3"
+      },
+      "expected_segments": [
+        {
+          "platform": "ios",
+          "app_version": "7.3"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_activation_rate_48h_2026-02-15"
+    },
+    {
+      "id": "S14_route2_degradation_small",
+      "origin": "planted",
+      "metric": "card_auth_rate",
+      "date": "2026-02-17",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "RATE_CHANGE_LOCALIZED",
+      "predicted": "RATE_CHANGE_LOCALIZED",
+      "class_correct": true,
+      "top_segment": {
+        "acquirer_route": "route_2"
+      },
+      "expected_segments": [
+        {
+          "acquirer_route": "route_2"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_card_auth_rate_2026-02-17"
+    },
+    {
+      "id": "S24_crash_plus_vendor",
+      "origin": "planted",
+      "metric": "activation_rate_48h",
+      "date": "2026-02-28",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "MULTI_CAUSE",
+      "predicted": "MULTI_CAUSE",
+      "class_correct": true,
+      "top_segment": {
+        "kyc_vendor": "vendor_b"
+      },
+      "expected_segments": [
+        {
+          "platform": "ios",
+          "app_version": "7.4"
+        },
+        {
+          "kyc_vendor": "vendor_b"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_activation_rate_48h_2026-02-28"
+    },
+    {
+      "id": "S09_bin4_3ds_failure",
+      "origin": "planted",
+      "metric": "card_auth_rate",
+      "date": "2026-03-05",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "RATE_CHANGE_LOCALIZED",
+      "predicted": "RATE_CHANGE_LOCALIZED",
+      "class_correct": true,
+      "top_segment": {
+        "bin_range": "BIN_R4",
+        "three_ds": "y"
+      },
+      "expected_segments": [
+        {
+          "bin_range": "BIN_R4",
+          "three_ds": "y"
+        },
+        {
+          "bin_range": "BIN_R4",
+          "txn_type": "online"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_card_auth_rate_2026-03-05"
+    },
+    {
+      "id": "S30_context_only_web_kyc_upload",
+      "origin": "planted",
+      "metric": "activation_rate_48h",
+      "date": "2026-03-06",
+      "detected": true,
+      "alert_kinds": [
+        "cusum_ongoing"
+      ],
+      "expected": "RATE_CHANGE_LOCALIZED",
+      "predicted": "RATE_CHANGE_LOCALIZED",
+      "class_correct": true,
+      "top_segment": {
+        "platform": "web"
+      },
+      "expected_segments": [
+        {
+          "platform": "web"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_activation_rate_48h_2026-03-06"
+    },
+    {
+      "id": "S04_android_kyc_crash_5_4",
+      "origin": "planted",
+      "metric": "activation_rate_48h",
+      "date": "2026-03-08",
+      "detected": true,
+      "alert_kinds": [
+        "cusum_ongoing",
+        "z"
+      ],
+      "expected": "RATE_CHANGE_LOCALIZED",
+      "predicted": "RATE_CHANGE_LOCALIZED",
+      "class_correct": true,
+      "top_segment": {
+        "app_version": "5.4"
+      },
+      "expected_segments": [
+        {
+          "platform": "android",
+          "app_version": "5.4"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_activation_rate_48h_2026-03-08"
+    },
+    {
+      "id": "S07_paid_social_burst_uk",
+      "origin": "planted",
+      "metric": "activation_rate_48h",
+      "date": "2026-03-12",
+      "detected": true,
+      "alert_kinds": [
+        "cusum_ongoing"
+      ],
+      "expected": "MIX_SHIFT",
+      "predicted": "MIX_SHIFT",
+      "class_correct": true,
+      "top_segment": {
+        "channel": "paid_social"
+      },
+      "expected_segments": [
+        {
+          "channel": "paid_social"
+        }
+      ],
+      "top1": 1.0,
+      "run_id": "fintech-demo_activation_rate_48h_2026-03-12"
+    },
+    {
+      "id": "S15_late_partition_client_events",
+      "origin": "planted",
+      "metric": "activation_rate_48h",
+      "date": "2026-03-24",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "DATA_PIPELINE",
+      "predicted": "DATA_PIPELINE",
+      "class_correct": true,
+      "top_segment": null,
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_activation_rate_48h_2026-03-24"
+    },
+    {
+      "id": "S20_bank_holiday_ie_feb",
+      "origin": "natural",
+      "metric": "activation_rate_48h",
+      "date": "2026-02-02",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "CALENDAR_EXPECTED",
+      "predicted": "RATE_CHANGE_LOCALIZED",
+      "class_correct": false,
+      "top_segment": {
+        "country": "IE"
+      },
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_activation_rate_48h_2026-02-02"
+    },
+    {
+      "id": "S12_prepayday_51_feb",
+      "origin": "natural",
+      "metric": "card_auth_rate",
+      "date": "2026-02-26",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "CALENDAR_EXPECTED",
+      "predicted": "CALENDAR_EXPECTED",
+      "class_correct": true,
+      "top_segment": null,
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_card_auth_rate_2026-02-26"
+    },
+    {
+      "id": "S19_bank_holiday_ie_mar",
+      "origin": "natural",
+      "metric": "activation_rate_48h",
+      "date": "2026-03-17",
+      "detected": false,
+      "alert_kinds": [],
+      "expected": "CALENDAR_EXPECTED",
+      "predicted": "NO_ANOMALY",
+      "class_correct": false,
+      "top_segment": null,
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_activation_rate_48h_2026-03-17"
+    },
+    {
+      "id": "S11_prepayday_51_mar",
+      "origin": "natural",
+      "metric": "card_auth_rate",
+      "date": "2026-03-30",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "CALENDAR_EXPECTED",
+      "predicted": "CALENDAR_EXPECTED",
+      "class_correct": true,
+      "top_segment": null,
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_card_auth_rate_2026-03-30"
+    },
+    {
+      "id": "S18_immature_cohort_apr3",
+      "origin": "natural",
+      "metric": "activation_rate_48h",
+      "date": "2026-04-03",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "DATA_PIPELINE",
+      "predicted": "DATA_PIPELINE",
+      "class_correct": true,
+      "top_segment": null,
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_activation_rate_48h_2026-04-03"
+    },
+    {
+      "id": "S17_immature_cohort_apr4",
+      "origin": "natural",
+      "metric": "activation_rate_48h",
+      "date": "2026-04-04",
+      "detected": true,
+      "alert_kinds": [
+        "z"
+      ],
+      "expected": "DATA_PIPELINE",
+      "predicted": "DATA_PIPELINE",
+      "class_correct": true,
+      "top_segment": null,
+      "expected_segments": [],
+      "top1": null,
+      "run_id": "fintech-demo_activation_rate_48h_2026-04-04"
+    }
+  ],
+  "unexplained_alerts": [
+    {
+      "metric": "card_auth_rate",
+      "date": "2026-02-21",
+      "kind": "cusum_onset",
+      "z": -1.81,
+      "delta_rel": -0.0054,
+      "predicted": "RATE_CHANGE_BROAD",
+      "top_segment": {
+        "mcc_group": "digital"
+      },
+      "run_id": "fintech-demo_card_auth_rate_2026-02-21"
+    },
+    {
+      "metric": "card_auth_rate",
+      "date": "2026-02-25",
+      "kind": "z",
+      "z": -5.52,
+      "delta_rel": -0.0165,
+      "predicted": "CALENDAR_EXPECTED",
+      "top_segment": null,
+      "run_id": "fintech-demo_card_auth_rate_2026-02-25"
+    },
+    {
+      "metric": "card_auth_rate",
+      "date": "2026-02-28",
+      "kind": "cusum_onset",
+      "z": -0.83,
+      "delta_rel": -0.0025,
+      "predicted": "CALENDAR_EXPECTED",
+      "top_segment": null,
+      "run_id": "fintech-demo_card_auth_rate_2026-02-28"
+    },
+    {
+      "metric": "card_auth_rate",
+      "date": "2026-03-29",
+      "kind": "z",
+      "z": -4.66,
+      "delta_rel": -0.017,
+      "predicted": "CALENDAR_EXPECTED",
+      "top_segment": null,
+      "run_id": "fintech-demo_card_auth_rate_2026-03-29"
+    }
+  ]
+}

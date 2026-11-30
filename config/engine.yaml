@@ -12,6 +12,8 @@ anomaly:
   min_rel_change: 0.01       # [spec]
   cusum_k: 0.5               # [spec]
   cusum_h: 5.0               # [spec]
+scan:
+  min_residuals: 14          # [plan] kf scan skips days whose σ rests on fewer residuals
 calendar:
   pre_payday_days: 5         # [plan] §4.4 code-51 effect spans 5 days, wider than the ±1 rule
   post_payday_days: 1        # [spec] ±1 day of payday

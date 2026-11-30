@@ -1,5 +1,6 @@
-import { useJson } from "../data";
-import type { Calibration, EvalReport, EvalSummary, Target } from "../types";
+import { Link } from "react-router-dom";
+import { filterLabel, useJson } from "../data";
+import type { Calibration, DemoReport, EvalReport, EvalSummary, Target } from "../types";
 import { Card } from "../components/ClassBadge";
 
 const p = (v: number | null | undefined, d = 1) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(d)}%`);
@@ -80,6 +81,7 @@ export default function Evals() {
   const dev = useJson<EvalReport>("/evals/dev.json");
   const hold = useJson<EvalReport>("/evals/holdout.json");
   const cal = useJson<Calibration>("/evals/calibration.json");
+  const demo = useJson<DemoReport>("/evals/demo_fintech-demo.json");
   if (dev.error) return <p className="text-red-600">Could not load dev report: {dev.error}</p>;
   if (!dev.data) return <p className="text-zinc-500">Loading…</p>;
   const det = dev.data.agents.deterministic;
@@ -205,6 +207,8 @@ export default function Evals() {
         </Card>
       </div>
 
+      {demo.data && <Demo rep={demo.data} />}
+
       {cal.data && (
         <Card title="Null calibration" right={cal.data.inside_ci ? "inside 95% CI" : "outside 95% CI"}>
           <p className="text-sm text-zinc-700">
@@ -244,5 +248,49 @@ export default function Evals() {
         </div>
       </Card>
     </div>
+  );
+}
+
+function Demo({ rep }: { rep: DemoReport }) {
+  const s = rep.summary;
+  return (
+    <Card title="Scan-first demo on raw warehouse files" right={rep.dataset}>
+      <p className="mb-3 text-sm text-zinc-600">
+        {rep.notes}. The engine scanned every day by itself, then investigated each alert; the answer key was used
+        only to score the result. Detected {s.detected}/{s.incidents} · class correct {s.class_correct}/{s.incidents} ·
+        {" "}{s.unexplained_alert_days} new alerts outside the key · linter violations {s.linter_violations}.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className="text-left text-zinc-500">
+              <th className="pb-2 font-normal">Incident</th>
+              <th className="pb-2 font-normal">Date</th>
+              <th className="pb-2 font-normal">Detected</th>
+              <th className="pb-2 font-normal">Expected</th>
+              <th className="pb-2 font-normal">Predicted</th>
+              <th className="pb-2 font-normal">Top segment</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rep.incidents.map((i) => (
+              <tr key={i.id} className={`border-t border-zinc-100 ${i.class_correct ? "" : "bg-amber-50"}`}>
+                <td className="py-1 font-mono">
+                  <Link to={`/incident/${i.run_id}`} className="text-indigo-700 hover:underline">
+                    {i.id}
+                  </Link>{" "}
+                  <span className="text-zinc-400">{i.origin}</span>
+                </td>
+                <td className="py-1 font-mono">{i.date}</td>
+                <td className="py-1">{i.detected ? "yes" : "no"}</td>
+                <td className="py-1 font-mono">{i.expected}</td>
+                <td className="py-1 font-mono">{i.predicted}</td>
+                <td className="py-1 font-mono">{i.top_segment ? filterLabel(i.top_segment) : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }

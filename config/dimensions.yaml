@@ -9,10 +9,22 @@ dimensions:
   device_tier:    {values: [low, mid, high, n/a], owner: mobile-platform}
   kyc_vendor:     {values: [vendor_a, vendor_b], owner: kyc-ops}
   bin_range:      {values: [BIN_R1, BIN_R2, BIN_R3, BIN_R4, BIN_R5, BIN_R6], owner: payments-issuing}
-  txn_type:       {values: [pos, online, atm], owner: payments-processing}
+  txn_type:       {values: [pos, online, atm, cash_in, cash_out, debit, payment, transfer], owner: payments-processing}
   mcc_group:      {values: [grocery, dining, travel, retail, digital], owner: payments-processing}
   three_ds:       {values: [y, n, n/a], owner: payments-3ds}
   acquirer_route: {values: [route_1, route_2], owner: payments-processing}
+  # IEEE-CIS (external). amount_band: micro <25, small 25–50, medium 50–100, large 100–250, xlarge ≥250
+  product_cd:     {values: [W, C, R, H, S, unknown], owner: fraud-risk}
+  card_network:   {values: [visa, mastercard, amex, discover, missing], owner: payments-issuing}
+  card_type:      {values: [debit, credit, other, missing], owner: payments-issuing}
+  device_type:    {values: [mobile, desktop, unknown, no_identity], owner: fraud-risk}
+  email_domain:   {values: [gmail, yahoo, microsoft, apple, aol, anonymous, isp, other, missing], owner: fraud-risk}
+  amount_band:    {values: [micro, small, medium, large, xlarge], owner: fraud-risk}
+  # Generic public datasets (config/datasets/*.yaml)
+  dest_kind:      {values: [merchant, customer], owner: fraud-risk}
+  category:       {values: [], owner: fraud-risk}
+  gender:         {values: [female, male, unknown], owner: fraud-risk}
+  region:         {values: [northeast, midwest, west, south], owner: fraud-risk}
 
 # mix_eligible: false = the dim's traffic share moves for structural reasons (release rollouts),
 # so a mix effect in it is never a growth/marketing MIX_SHIFT (decision rule 5).
@@ -49,3 +61,13 @@ action_keywords:
   mcc_group: escalate_payments
   three_ds: escalate_vendor
   acquirer_route: escalate_vendor
+  product_cd: tighten_fraud_rules
+  card_network: escalate_issuer
+  card_type: escalate_issuer
+  device_type: tighten_fraud_rules
+  email_domain: tighten_fraud_rules
+  amount_band: tighten_fraud_rules
+  dest_kind: tighten_fraud_rules
+  category: tighten_fraud_rules
+  gender: tighten_fraud_rules
+  region: escalate_regional_ops

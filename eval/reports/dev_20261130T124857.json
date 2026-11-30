@@ -1,0 +1,1097 @@
+{
+  "split": "dev",
+  "created": "2026-11-30T12:48:35",
+  "seed": 42,
+  "agents": {
+    "deterministic": {
+      "summary": {
+        "n": 30,
+        "class_accuracy": 0.8,
+        "top1_accuracy_easy_medium": 0.8333,
+        "top1_accuracy_all": 0.7647,
+        "top3_accuracy": 0.7647,
+        "false_alarm_rate": 0.0,
+        "explained_share_error_median": 0.0395,
+        "action_accuracy": 0.8,
+        "linter_violations": 0,
+        "memo_fidelity": 1.0,
+        "tool_calls_mean": 15.0,
+        "tokens_mean": 0.0,
+        "seconds_mean": 0.7217,
+        "by_tier": {
+          "easy": {
+            "n": 7,
+            "class_accuracy": 1.0
+          },
+          "hard": {
+            "n": 11,
+            "class_accuracy": 0.6364
+          },
+          "medium": {
+            "n": 12,
+            "class_accuracy": 0.8333
+          }
+        },
+        "by_metric": {
+          "activation_rate_48h": {
+            "n": 22,
+            "class_accuracy": 0.7273
+          },
+          "card_auth_rate": {
+            "n": 8,
+            "class_accuracy": 1.0
+          }
+        },
+        "by_class": {
+          "CALENDAR_EXPECTED": {
+            "n": 4,
+            "class_accuracy": 0.75
+          },
+          "DATA_PIPELINE": {
+            "n": 4,
+            "class_accuracy": 1.0
+          },
+          "INSTRUMENTATION": {
+            "n": 2,
+            "class_accuracy": 1.0
+          },
+          "MIX_SHIFT": {
+            "n": 2,
+            "class_accuracy": 0.5
+          },
+          "MULTI_CAUSE": {
+            "n": 2,
+            "class_accuracy": 1.0
+          },
+          "NO_ANOMALY": {
+            "n": 3,
+            "class_accuracy": 1.0
+          },
+          "RATE_CHANGE_BROAD": {
+            "n": 2,
+            "class_accuracy": 1.0
+          },
+          "RATE_CHANGE_LOCALIZED": {
+            "n": 11,
+            "class_accuracy": 0.6364
+          }
+        },
+        "confusion": {
+          "INSTRUMENTATION": {
+            "INSTRUMENTATION": 2
+          },
+          "RATE_CHANGE_LOCALIZED": {
+            "NO_ANOMALY": 3,
+            "RATE_CHANGE_LOCALIZED": 7,
+            "RATE_CHANGE_BROAD": 1
+          },
+          "MIX_SHIFT": {
+            "MIX_SHIFT": 1,
+            "NO_ANOMALY": 1
+          },
+          "CALENDAR_EXPECTED": {
+            "CALENDAR_EXPECTED": 3,
+            "RATE_CHANGE_LOCALIZED": 1
+          },
+          "DATA_PIPELINE": {
+            "DATA_PIPELINE": 4
+          },
+          "RATE_CHANGE_BROAD": {
+            "RATE_CHANGE_BROAD": 2
+          },
+          "MULTI_CAUSE": {
+            "MULTI_CAUSE": 2
+          },
+          "NO_ANOMALY": {
+            "NO_ANOMALY": 3
+          }
+        },
+        "classes": [
+          "DATA_PIPELINE",
+          "INSTRUMENTATION",
+          "NO_ANOMALY",
+          "CALENDAR_EXPECTED",
+          "MIX_SHIFT",
+          "MULTI_CAUSE",
+          "RATE_CHANGE_LOCALIZED",
+          "RATE_CHANGE_BROAD",
+          "INCONCLUSIVE"
+        ],
+        "subsets": {
+          "context_only": 1.0,
+          "distractor_deploy": 1.0
+        },
+        "tier_disagreements": [
+          {
+            "id": "S07_paid_social_burst_uk",
+            "label": "medium",
+            "computed": "hard"
+          },
+          {
+            "id": "S09_bin4_3ds_failure",
+            "label": "medium",
+            "computed": "hard"
+          },
+          {
+            "id": "S10_bin2_3ds_failure",
+            "label": "medium",
+            "computed": "hard"
+          },
+          {
+            "id": "S11_prepayday_51_mar",
+            "label": "easy",
+            "computed": "medium"
+          },
+          {
+            "id": "S12_prepayday_51_feb",
+            "label": "medium",
+            "computed": "easy"
+          },
+          {
+            "id": "S16_late_partition_auth",
+            "label": "easy",
+            "computed": "hard"
+          },
+          {
+            "id": "S20_bank_holiday_ie_feb",
+            "label": "hard",
+            "computed": "medium"
+          },
+          {
+            "id": "S23_crash_plus_paid_social",
+            "label": "medium",
+            "computed": "easy"
+          },
+          {
+            "id": "S30_context_only_web_kyc_upload",
+            "label": "medium",
+            "computed": "hard"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "metric": "class_accuracy",
+          "value": 0.8,
+          "target": ">= 0.85",
+          "met": false
+        },
+        {
+          "metric": "top1_accuracy_easy_medium",
+          "value": 0.8333,
+          "target": ">= 0.8",
+          "met": true
+        },
+        {
+          "metric": "top3_accuracy",
+          "value": 0.7647,
+          "target": ">= 0.9",
+          "met": false
+        },
+        {
+          "metric": "false_alarm_rate",
+          "value": 0.0,
+          "target": "<= 0.05",
+          "met": true
+        },
+        {
+          "metric": "explained_share_error_median",
+          "value": 0.0395,
+          "target": "<= 0.05",
+          "met": true
+        },
+        {
+          "metric": "linter_violations",
+          "value": 0,
+          "target": "<= 0",
+          "met": true
+        },
+        {
+          "metric": "memo_fidelity",
+          "value": 1.0,
+          "target": ">= 1.0",
+          "met": true
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "S01_ios_sdk_loss_7_3",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "INSTRUMENTATION",
+          "predicted": "INSTRUMENTATION",
+          "confidence": "high",
+          "top_segment": {
+            "platform": "ios",
+            "app_version": "7.3"
+          },
+          "expected_segments": [
+            {
+              "platform": "ios",
+              "app_version": "7.3"
+            }
+          ],
+          "explained_share_pred": 1.761122,
+          "explained_share_true": 1.736542691222381,
+          "effect_sigmas": 5.36,
+          "affected_share": 0.223,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.024579308777619158,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 27,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S02_ios_sdk_loss_7_5",
+          "metric": "activation_rate_48h",
+          "tier": "easy",
+          "expected": "INSTRUMENTATION",
+          "predicted": "INSTRUMENTATION",
+          "confidence": "high",
+          "top_segment": {
+            "platform": "ios",
+            "app_version": "7.5"
+          },
+          "expected_segments": [
+            {
+              "platform": "ios",
+              "app_version": "7.5"
+            }
+          ],
+          "explained_share_pred": 0.844143,
+          "explained_share_true": 0.8386059156512474,
+          "effect_sigmas": 6.96,
+          "affected_share": 0.471,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.005537084348752552,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 27,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "easy"
+        },
+        {
+          "id": "S03_android_kyc_crash_5_2",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "NO_ANOMALY",
+          "confidence": "medium",
+          "top_segment": null,
+          "expected_segments": [
+            {
+              "platform": "android",
+              "app_version": "5.2"
+            }
+          ],
+          "explained_share_pred": null,
+          "explained_share_true": 1.7394968857697206,
+          "effect_sigmas": 5.15,
+          "affected_share": 0.214,
+          "class_correct": false,
+          "top1": 0.0,
+          "top3": 0.0,
+          "action_correct": false,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S04_android_kyc_crash_5_4",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "high",
+          "top_segment": {
+            "app_version": "5.4"
+          },
+          "expected_segments": [
+            {
+              "platform": "android",
+              "app_version": "5.4"
+            }
+          ],
+          "explained_share_pred": 1.033451,
+          "explained_share_true": 1.1083044427683872,
+          "effect_sigmas": 4.66,
+          "affected_share": 0.198,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.07485344276838735,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 28,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S05_vendor_b_outage_9h",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "NO_ANOMALY",
+          "confidence": "medium",
+          "top_segment": null,
+          "expected_segments": [
+            {
+              "kyc_vendor": "vendor_b"
+            }
+          ],
+          "explained_share_pred": null,
+          "explained_share_true": 1.191675544264416,
+          "effect_sigmas": 2.66,
+          "affected_share": 0.276,
+          "class_correct": false,
+          "top1": 0.0,
+          "top3": 0.0,
+          "action_correct": false,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S06_vendor_b_outage_14h",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_BROAD",
+          "confidence": "medium",
+          "top_segment": {
+            "kyc_vendor": "vendor_b"
+          },
+          "expected_segments": [
+            {
+              "kyc_vendor": "vendor_b"
+            }
+          ],
+          "explained_share_pred": 0.999031,
+          "explained_share_true": 0.8489449015276778,
+          "effect_sigmas": 5.55,
+          "affected_share": 0.301,
+          "class_correct": false,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": false,
+          "explained_share_error": 0.15008609847232224,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 27,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S07_paid_social_burst_uk",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "MIX_SHIFT",
+          "predicted": "MIX_SHIFT",
+          "confidence": "medium",
+          "top_segment": {
+            "channel": "paid_social"
+          },
+          "expected_segments": [
+            {
+              "channel": "paid_social"
+            }
+          ],
+          "explained_share_pred": 0.775255,
+          "explained_share_true": 0.7570335320390839,
+          "effect_sigmas": 3.08,
+          "affected_share": 0.665,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.01822146796091617,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 24,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S08_paid_social_burst_all",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "MIX_SHIFT",
+          "predicted": "NO_ANOMALY",
+          "confidence": "medium",
+          "top_segment": null,
+          "expected_segments": [
+            {
+              "channel": "paid_social"
+            }
+          ],
+          "explained_share_pred": null,
+          "explained_share_true": 1.1131437978239178,
+          "effect_sigmas": 3.08,
+          "affected_share": 0.81,
+          "class_correct": false,
+          "top1": 0.0,
+          "top3": 0.0,
+          "action_correct": false,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S09_bin4_3ds_failure",
+          "metric": "card_auth_rate",
+          "tier": "medium",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "high",
+          "top_segment": {
+            "bin_range": "BIN_R4",
+            "three_ds": "y"
+          },
+          "expected_segments": [
+            {
+              "bin_range": "BIN_R4",
+              "three_ds": "y"
+            },
+            {
+              "bin_range": "BIN_R4",
+              "txn_type": "online"
+            }
+          ],
+          "explained_share_pred": 1.490519,
+          "explained_share_true": 1.4510199020340717,
+          "effect_sigmas": 5.84,
+          "affected_share": 0.032,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.03949909796592821,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 21,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S10_bin2_3ds_failure",
+          "metric": "card_auth_rate",
+          "tier": "medium",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "medium",
+          "top_segment": {
+            "bin_range": "BIN_R2",
+            "three_ds": "y"
+          },
+          "expected_segments": [
+            {
+              "bin_range": "BIN_R2",
+              "three_ds": "y"
+            },
+            {
+              "bin_range": "BIN_R2",
+              "txn_type": "online"
+            }
+          ],
+          "explained_share_pred": 0.972667,
+          "explained_share_true": 1.2130592381883287,
+          "effect_sigmas": 4.13,
+          "affected_share": 0.042,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.24039223818832878,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 21,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S11_prepayday_51_mar",
+          "metric": "card_auth_rate",
+          "tier": "easy",
+          "expected": "CALENDAR_EXPECTED",
+          "predicted": "CALENDAR_EXPECTED",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": 0.7669569630036881,
+          "effect_sigmas": 4.31,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 15,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S12_prepayday_51_feb",
+          "metric": "card_auth_rate",
+          "tier": "medium",
+          "expected": "CALENDAR_EXPECTED",
+          "predicted": "CALENDAR_EXPECTED",
+          "confidence": "medium",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": 1.099463745883517,
+          "effect_sigmas": 6.17,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 15,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "easy"
+        },
+        {
+          "id": "S13_route2_degradation",
+          "metric": "card_auth_rate",
+          "tier": "easy",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "high",
+          "top_segment": {
+            "acquirer_route": "route_2"
+          },
+          "expected_segments": [
+            {
+              "acquirer_route": "route_2"
+            }
+          ],
+          "explained_share_pred": 0.995399,
+          "explained_share_true": 1.0264736864839894,
+          "effect_sigmas": 6.23,
+          "affected_share": 0.251,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.031074686483989367,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 21,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "easy"
+        },
+        {
+          "id": "S14_route2_degradation_small",
+          "metric": "card_auth_rate",
+          "tier": "medium",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "medium",
+          "top_segment": {
+            "acquirer_route": "route_2"
+          },
+          "expected_segments": [
+            {
+              "acquirer_route": "route_2"
+            }
+          ],
+          "explained_share_pred": 0.73559,
+          "explained_share_true": 0.7849215925240159,
+          "effect_sigmas": 4.14,
+          "affected_share": 0.252,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.04933159252401598,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 21,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S15_late_partition_client_events",
+          "metric": "activation_rate_48h",
+          "tier": "easy",
+          "expected": "DATA_PIPELINE",
+          "predicted": "DATA_PIPELINE",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": 0.466887,
+          "explained_share_true": 0.927922135943912,
+          "effect_sigmas": 12.47,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 20,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "easy"
+        },
+        {
+          "id": "S16_late_partition_auth",
+          "metric": "card_auth_rate",
+          "tier": "easy",
+          "expected": "DATA_PIPELINE",
+          "predicted": "DATA_PIPELINE",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": -2.3237057964532837,
+          "effect_sigmas": 0.19,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 12,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S17_immature_cohort_apr4",
+          "metric": "activation_rate_48h",
+          "tier": "easy",
+          "expected": "DATA_PIPELINE",
+          "predicted": "DATA_PIPELINE",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": null,
+          "effect_sigmas": 0.0,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "n/a"
+        },
+        {
+          "id": "S18_immature_cohort_apr3",
+          "metric": "activation_rate_48h",
+          "tier": "easy",
+          "expected": "DATA_PIPELINE",
+          "predicted": "DATA_PIPELINE",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": null,
+          "effect_sigmas": 0.0,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "easy",
+          "tier_computed": "n/a"
+        },
+        {
+          "id": "S19_bank_holiday_ie_mar",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "CALENDAR_EXPECTED",
+          "predicted": "CALENDAR_EXPECTED",
+          "confidence": "medium",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": 0.8246952149499683,
+          "effect_sigmas": 4.28,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 22,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S20_bank_holiday_ie_feb",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "CALENDAR_EXPECTED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "high",
+          "top_segment": {
+            "country": "IE"
+          },
+          "expected_segments": [],
+          "explained_share_pred": 0.855827,
+          "explained_share_true": 0.8477462845722928,
+          "effect_sigmas": 3.65,
+          "affected_share": 1.0,
+          "class_correct": false,
+          "top1": null,
+          "top3": null,
+          "action_correct": false,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 28,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "medium"
+        },
+        {
+          "id": "S21_gradual_drift_kyc_passed",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "RATE_CHANGE_BROAD",
+          "predicted": "RATE_CHANGE_BROAD",
+          "confidence": "medium",
+          "top_segment": {
+            "channel": "organic"
+          },
+          "expected_segments": [],
+          "explained_share_pred": 0.993222,
+          "explained_share_true": 1.1861701913364244,
+          "effect_sigmas": 3.56,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 27,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S22_gradual_drift_kyc_submitted",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "RATE_CHANGE_BROAD",
+          "predicted": "RATE_CHANGE_BROAD",
+          "confidence": "high",
+          "top_segment": {
+            "device_tier": "high"
+          },
+          "expected_segments": [],
+          "explained_share_pred": 0.988918,
+          "explained_share_true": 1.1500690318356706,
+          "effect_sigmas": 5.39,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 27,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S23_crash_plus_paid_social",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "MULTI_CAUSE",
+          "predicted": "MULTI_CAUSE",
+          "confidence": "medium",
+          "top_segment": {
+            "channel": "paid_social"
+          },
+          "expected_segments": [
+            {
+              "platform": "android",
+              "app_version": "5.5"
+            },
+            {
+              "channel": "paid_social"
+            }
+          ],
+          "explained_share_pred": 1.06896,
+          "explained_share_true": 1.2071685548378577,
+          "effect_sigmas": 8.55,
+          "affected_share": 0.703,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.13820855483785777,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 26,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "easy"
+        },
+        {
+          "id": "S24_crash_plus_vendor",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "MULTI_CAUSE",
+          "predicted": "MULTI_CAUSE",
+          "confidence": "medium",
+          "top_segment": {
+            "kyc_vendor": "vendor_b"
+          },
+          "expected_segments": [
+            {
+              "platform": "ios",
+              "app_version": "7.4"
+            },
+            {
+              "kyc_vendor": "vendor_b"
+            }
+          ],
+          "explained_share_pred": 1.019159,
+          "explained_share_true": 1.0092265707866228,
+          "effect_sigmas": 12.85,
+          "affected_share": 0.287,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.009932429213377114,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 26,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S25_pure_noise_activation",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "NO_ANOMALY",
+          "predicted": "NO_ANOMALY",
+          "confidence": "medium",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": null,
+          "effect_sigmas": 0.0,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "n/a"
+        },
+        {
+          "id": "S26_pure_noise_auth",
+          "metric": "card_auth_rate",
+          "tier": "hard",
+          "expected": "NO_ANOMALY",
+          "predicted": "NO_ANOMALY",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": null,
+          "effect_sigmas": 0.0,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 12,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "n/a"
+        },
+        {
+          "id": "S27_pure_noise_with_deploy",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "NO_ANOMALY",
+          "predicted": "NO_ANOMALY",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [],
+          "explained_share_pred": null,
+          "explained_share_true": null,
+          "effect_sigmas": 0.0,
+          "affected_share": 1.0,
+          "class_correct": true,
+          "top1": null,
+          "top3": null,
+          "action_correct": true,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "n/a"
+        },
+        {
+          "id": "S28_tiny_segment_web_de",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "NO_ANOMALY",
+          "confidence": "high",
+          "top_segment": null,
+          "expected_segments": [
+            {
+              "platform": "web",
+              "country": "DE"
+            }
+          ],
+          "explained_share_pred": null,
+          "explained_share_true": -10.393222317508823,
+          "effect_sigmas": 0.43,
+          "affected_share": 0.017,
+          "class_correct": false,
+          "top1": 0.0,
+          "top3": 0.0,
+          "action_correct": false,
+          "explained_share_error": null,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 19,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S29_distractor_deploy_vendor",
+          "metric": "activation_rate_48h",
+          "tier": "hard",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "high",
+          "top_segment": {
+            "kyc_vendor": "vendor_b"
+          },
+          "expected_segments": [
+            {
+              "kyc_vendor": "vendor_b"
+            }
+          ],
+          "explained_share_pred": 1.150952,
+          "explained_share_true": 1.124373367328757,
+          "effect_sigmas": 4.93,
+          "affected_share": 0.29,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.02657863267124294,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 28,
+          "tool_calls": 15,
+          "tier_label": "hard",
+          "tier_computed": "hard"
+        },
+        {
+          "id": "S30_context_only_web_kyc_upload",
+          "metric": "activation_rate_48h",
+          "tier": "medium",
+          "expected": "RATE_CHANGE_LOCALIZED",
+          "predicted": "RATE_CHANGE_LOCALIZED",
+          "confidence": "medium",
+          "top_segment": {
+            "platform": "web"
+          },
+          "expected_segments": [
+            {
+              "platform": "web"
+            }
+          ],
+          "explained_share_pred": 0.706608,
+          "explained_share_true": 0.48292921248185816,
+          "effect_sigmas": 1.7,
+          "affected_share": 0.069,
+          "class_correct": true,
+          "top1": 1.0,
+          "top3": 1.0,
+          "action_correct": true,
+          "explained_share_error": 0.22367878751814185,
+          "lint_violations": 0,
+          "fidelity_ok": true,
+          "placeholders": 28,
+          "tool_calls": 15,
+          "tier_label": "medium",
+          "tier_computed": "hard"
+        }
+      ]
+    }
+  }
+}

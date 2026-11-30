@@ -1,0 +1,26 @@
+name: paysim
+description: PaySim mobile-money simulation (Kaggle ealaxi/paysim1), 6.3M transactions
+source_url: https://www.kaggle.com/datasets/ealaxi/paysim1
+license: CC BY-SA 4.0
+download: Download the CSV from Kaggle and place it in data/raw/paysim/.
+files:
+  tx: "PS_*.csv"
+cube: cube_paysim_daily
+metrics: [paysim_fraud_rate]
+from: tx
+# step = hour index starting at 1; only 31 days, so `kf scan` covers just the last few days.
+date: "DATE '2026-01-01' + CAST(floor((CAST(step AS INTEGER) - 1) / 24) AS INTEGER)"
+dims:
+  txn_type: "lower(type)"
+  amount_band: >-
+    CASE WHEN CAST(amount AS DOUBLE) < 1000 THEN 'micro'
+         WHEN CAST(amount AS DOUBLE) < 10000 THEN 'small'
+         WHEN CAST(amount AS DOUBLE) < 100000 THEN 'medium'
+         WHEN CAST(amount AS DOUBLE) < 1000000 THEN 'large' ELSE 'xlarge' END
+  dest_kind: "CASE WHEN nameDest LIKE 'M%' THEN 'merchant' ELSE 'customer' END"
+measures:
+  txns: "count(*)"
+  frauds: "sum(CAST(isFraud AS INTEGER))"
+partitions:
+  transactions: "count(*)"
+notes: PaySim (synthetic, CC BY-SA 4.0); dates assume step 1 = 2026-01-01.

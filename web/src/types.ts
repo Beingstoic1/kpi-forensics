@@ -108,6 +108,7 @@ export interface IndexEntry {
   tldr: string;
   owner: string;
   evidence: Evidence[];
+  source?: string;
 }
 
 export interface Target {
@@ -163,4 +164,35 @@ export interface Calibration {
   cusum_alarms: number;
   full_alert_rate: number;
   inside_ci: boolean;
+}
+
+export interface DemoIncident {
+  id: string;
+  origin: string;
+  metric: string;
+  date: string;
+  detected: boolean;
+  expected: string;
+  predicted: string;
+  class_correct: boolean;
+  top_segment: Record<string, string> | null;
+  run_id: string;
+}
+
+export interface DemoReport {
+  dataset: string;
+  notes: string;
+  summary: {
+    incidents: number;
+    detected: number;
+    class_correct: number;
+    top1_mean: number | null;
+    alert_days: Record<string, number>;
+    unexplained_alert_days: number;
+    ongoing_cusum_days: number;
+    investigations: number;
+    linter_violations: number;
+  };
+  incidents: DemoIncident[];
+  unexplained_alerts: { metric: string; date: string; kind: string; z: number; predicted: string; run_id: string }[];
 }

@@ -30,3 +30,30 @@ kyc_pass_rate:            # stretch
   sources: [kyc_events]
   calendar: [bank_holiday]
   owner: kyc-ops
+fraud_rate:               # external data: IEEE-CIS (kf ingest ieee-cis)
+  cube: cube_ieee_cis_daily
+  numerator: frauds
+  denominator: txns
+  dims: [product_cd, card_network, card_type, device_type, email_domain, amount_band]
+  direction: lower_is_better
+  sources: [transactions, identity]
+  calendar: []
+  owner: fraud-risk
+paysim_fraud_rate:        # external data: PaySim (config/datasets/paysim.yaml)
+  cube: cube_paysim_daily
+  numerator: frauds
+  denominator: txns
+  dims: [txn_type, amount_band, dest_kind]
+  direction: lower_is_better
+  sources: [transactions]
+  calendar: []
+  owner: fraud-risk
+card_fraud_rate:          # external data: Sparkov (config/datasets/sparkov_cc.yaml)
+  cube: cube_sparkov_daily
+  numerator: frauds
+  denominator: txns
+  dims: [category, gender, region, amount_band]
+  direction: lower_is_better
+  sources: [transactions]
+  calendar: []
+  owner: fraud-risk

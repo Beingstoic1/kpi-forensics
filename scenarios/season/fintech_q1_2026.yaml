@@ -1,0 +1,22 @@
+# One 90-day world with several incidents at once, for `kf demo`.
+# Planted incidents reuse dev scenarios unchanged (same injections, dates and context events).
+# Natural incidents come from the world itself (bank holidays, pre-payday declines, the
+# immature tail at the data cut) and are listed so the demo can score them too.
+id: fintech_q1_2026
+seed: 42
+planted:
+  - S01_ios_sdk_loss_7_3            # Feb 15  INSTRUMENTATION
+  - S14_route2_degradation_small    # Feb 17  auth, localized
+  - S24_crash_plus_vendor           # Feb 28  MULTI_CAUSE
+  - S09_bin4_3ds_failure            # Mar 5   auth, localized
+  - S30_context_only_web_kyc_upload # Mar 6   localized, context only
+  - S04_android_kyc_crash_5_4       # Mar 8   localized
+  - S07_paid_social_burst_uk        # Mar 12  MIX_SHIFT
+  - S15_late_partition_client_events # Mar 24 DATA_PIPELINE
+natural:
+  - S20_bank_holiday_ie_feb         # Feb 2   CALENDAR_EXPECTED (first IE holiday: known miss)
+  - S12_prepayday_51_feb            # Feb 26  CALENDAR_EXPECTED
+  - S19_bank_holiday_ie_mar         # Mar 17  CALENDAR_EXPECTED
+  - S11_prepayday_51_mar            # Mar 30  CALENDAR_EXPECTED
+  - S18_immature_cohort_apr3        # Apr 3   DATA_PIPELINE
+  - S17_immature_cohort_apr4        # Apr 4   DATA_PIPELINE
