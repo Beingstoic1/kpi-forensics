@@ -95,7 +95,7 @@ export interface RunRecord {
   segments: Candidate[];
   scores: Record<string, unknown>;
   context_events: ContextEvent[];
-  expected: { class: string };
+  expected: { class?: string };
 }
 
 export interface IndexEntry {
@@ -109,6 +109,9 @@ export interface IndexEntry {
   owner: string;
   evidence: Evidence[];
   source?: string;
+  tier?: string;
+  expected_class?: string | null;
+  spark?: (number | null)[];
 }
 
 export interface Target {

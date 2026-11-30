@@ -7,8 +7,13 @@
 
 When activation or card-authorisation rates drop, analysts spend hours separating a real problem from the usual suspects: tracking loss, late partitions, a bank holiday, or a traffic-mix shift. LLMs are good at running that checklist and writing the memo, but bad at arithmetic, and a hallucinated "12% drop in Android" sends the wrong team to the wrong fire. KPI Forensics runs every calculation deterministically, lets the model cite results only by ID, and rejects any memo containing a number the engine did not compute.
 
-![demo](docs/demo.gif)
-<!-- GIF placeholder: record the inbox → S01 incident → hover a number → /evals path. -->
+**Live demo: [beingstoic1.github.io/kpi-forensics](https://beingstoic1.github.io/kpi-forensics/)**. It is a static site built from `kf export-demo` and `kf demo`, so every number on it is a ledger value you can hover.
+
+| Home | Incident |
+|---|---|
+| [![Home page](docs/screenshots/home.png)](https://beingstoic1.github.io/kpi-forensics/) | [![S01 incident page](docs/screenshots/incident.png)](https://beingstoic1.github.io/kpi-forensics/#/incident/S01_ios_sdk_loss_7_3) |
+| **Incidents** | **Evaluation (dark mode)** |
+| [![Incident inbox](docs/screenshots/inbox.png)](https://beingstoic1.github.io/kpi-forensics/#/inbox) | [![Evaluation page](docs/screenshots/evals-dark.png)](https://beingstoic1.github.io/kpi-forensics/#/evals) |
 
 ## Results
 
@@ -85,6 +90,8 @@ uv run kf investigate S01
 ```bash
 uv run kf export-demo && cd web && npm install && npm run dev
 ```
+
+The site deploys to GitHub Pages on every push to `main` (`.github/workflows/pages.yml`). It builds `web/` with relative asset paths and hash routes, so the same `web/dist` also works from any static host or subfolder.
 
 Tests: `uv run pytest -q -m "not slow"` runs the fast suite, and `uv run pytest -q` runs everything, including all 30 scenarios and calibration.
 

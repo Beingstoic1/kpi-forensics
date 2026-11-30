@@ -247,6 +247,10 @@ def _index_entry(rec) -> dict[str, Any]:  # type: ignore[no-untyped-def]
         "owner": v["owner"],
         "evidence": [e for e in rec.evidence if e["ev_id"] in cited],
         "source": rec.truth.get("dataset", "synthetic"),
+        "tier": rec.tier,
+        "expected_class": rec.expected.get("class"),
+        # sparkline: the last five weeks up to the incident day (chart data, not memo numbers)
+        "spark": [p["value"] for p in rec.series if p["date"] <= rec.date][-35:],
     }
 
 

@@ -2,10 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tokens. Chart colours come from the validated reference palette (dataviz skill):
+   accent = categorical slot 1 (blue), neg = slot 8 (red) as the diverging pair. */
+:root {
+  --bg: #f4f4f1;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --line: #e3e2dd;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #85847e;
+  --accent: #2a78d6;
+  --accent-soft: #e6f0fb;
+  --accent-ink: #1c5cab;
+  --neg: #e34948;
+  --band: #e6e5e0;
+  --good: #0ca30c;
+  --good-soft: #e3f4e3;
+  --crit: #d03b3b;
+  --crit-soft: #fbe7e7;
+  --warn-soft: #fdf3dc;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121211;
+    --surface: #1a1a19;
+    --surface-2: #232321;
+    --line: #2e2e2b;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --ink-3: #8c8b84;
+    --accent: #3987e5;
+    --accent-soft: #18263a;
+    --accent-ink: #86b6ef;
+    --neg: #e66767;
+    --band: #383835;
+    --good: #0ca30c;
+    --good-soft: #15291a;
+    --crit: #e66767;
+    --crit-soft: #331b1b;
+    --warn-soft: #2f2715;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121211;
+  --surface: #1a1a19;
+  --surface-2: #232321;
+  --line: #2e2e2b;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --ink-3: #8c8b84;
+  --accent: #3987e5;
+  --accent-soft: #18263a;
+  --accent-ink: #86b6ef;
+  --neg: #e66767;
+  --band: #383835;
+  --good: #0ca30c;
+  --good-soft: #15291a;
+  --crit: #e66767;
+  --crit-soft: #331b1b;
+  --warn-soft: #2f2715;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+body {
+  @apply font-sans antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.card {
+  @apply min-w-0 rounded-xl border border-line bg-surface shadow-card;
+}
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink3;
+}
 .ev {
-  @apply relative cursor-help border-b border-dotted border-indigo-400 font-medium tabular-nums text-zinc-900;
+  @apply relative cursor-help rounded-sm border-b border-dotted font-medium tabular-nums text-ink;
+  border-color: var(--accent);
 }
 .ev:hover,
-.ev:focus {
-  @apply bg-indigo-50 outline-none;
+.ev:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-ink2 transition;
+}
+.chip[aria-pressed="true"] {
+  @apply border-accent bg-accentsoft text-accentink;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px;
+  color: var(--ink);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.25);
 }

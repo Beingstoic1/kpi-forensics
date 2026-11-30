@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { filterLabel, useJson } from "../data";
 import type { Calibration, DemoReport, EvalReport, EvalSummary, Target } from "../types";
-import { Card } from "../components/ClassBadge";
+import { Card, Status } from "../components/ClassBadge";
 
 const p = (v: number | null | undefined, d = 1) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(d)}%`);
 const SHORT: Record<string, string> = {
@@ -21,12 +21,12 @@ function Confusion({ s }: { s: EvalSummary }) {
   const max = Math.max(1, ...Object.values(s.confusion).flatMap((r) => Object.values(r)));
   return (
     <div className="overflow-x-auto">
-      <table className="text-xs">
+      <table className="border-separate border-spacing-0.5 text-xs">
         <thead>
           <tr>
-            <th className="p-1 text-left font-normal text-zinc-500">expected ↓ / predicted →</th>
+            <th className="p-1 text-left font-normal text-ink3">expected ↓ / predicted →</th>
             {cls.map((c) => (
-              <th key={c} className="p-1 font-mono font-normal text-zinc-500" title={c}>
+              <th key={c} className="p-1 font-mono font-normal text-ink3" title={c}>
                 {SHORT[c] ?? c}
               </th>
             ))}
@@ -37,13 +37,14 @@ function Confusion({ s }: { s: EvalSummary }) {
             .filter((e) => s.confusion[e])
             .map((e) => (
               <tr key={e}>
-                <td className="p-1 font-mono text-zinc-700">{e}</td>
+                <td className="p-1 font-mono text-ink2">{e}</td>
                 {cls.map((c) => {
                   const n = s.confusion[e]?.[c] ?? 0;
                   const diag = e === c;
-                  const bg = n === 0 ? "transparent" : diag ? `rgba(79,70,229,${0.15 + 0.75 * (n / max)})` : `rgba(113,113,122,${0.15 + 0.5 * (n / max)})`;
+                  const share = Math.round((diag ? 18 + 72 * (n / max) : 14 + 40 * (n / max)) * 10) / 10;
+                  const bg = n === 0 ? "transparent" : `color-mix(in srgb, ${diag ? "var(--accent)" : "var(--neg)"} ${share}%, var(--surface))`;
                   return (
-                    <td key={c} className="h-8 w-12 text-center font-mono" style={{ background: bg, color: n && n / max > 0.5 ? "white" : "#27272a" }}>
+                    <td key={c} className="h-9 w-14 rounded text-center font-mono" title={`expected ${e}, predicted ${c}: ${n}`} style={{ background: bg, color: n && diag && n / max > 0.5 ? "white" : "var(--ink)" }}>
                       {n || ""}
                     </td>
                   );
@@ -58,22 +59,22 @@ function Confusion({ s }: { s: EvalSummary }) {
 
 function Targets({ ts }: { ts: Target[] }) {
   return (
-    <table className="w-full text-sm">
-      <tbody>
-        {ts.map((t) => (
-          <tr key={t.metric} className="border-t border-zinc-100">
-            <td className="py-1.5 font-mono text-xs">{t.metric}</td>
-            <td className="py-1.5 text-right tabular-nums">{t.value === null ? "n/a" : t.value}</td>
-            <td className="py-1.5 pl-3 text-xs text-zinc-500">{t.target}</td>
-            <td className="py-1.5 text-right">
-              <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${t.met === null ? "bg-zinc-100 text-zinc-500" : t.met ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
-                {t.met === null ? "n/a" : t.met ? "met" : "miss"}
-              </span>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <tbody>
+          {ts.map((t) => (
+            <tr key={t.metric} className="border-t border-line">
+              <td className="py-1.5 font-mono text-xs">{t.metric}</td>
+              <td className="py-1.5 text-right tabular-nums">{t.value === null ? "n/a" : t.value}</td>
+              <td className="py-1.5 pl-3 text-xs text-ink3">{t.target}</td>
+              <td className="py-1.5 text-right">
+                <Status ok={t.met}>{t.met === null ? "n/a" : t.met ? "met" : "miss"}</Status>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -83,7 +84,7 @@ export default function Evals() {
   const cal = useJson<Calibration>("/evals/calibration.json");
   const demo = useJson<DemoReport>("/evals/demo_fintech-demo.json");
   if (dev.error) return <p className="text-red-600">Could not load dev report: {dev.error}</p>;
-  if (!dev.data) return <p className="text-zinc-500">Loading…</p>;
+  if (!dev.data) return <p className="text-ink3">Loading…</p>;
   const det = dev.data.agents.deterministic;
   const s = det.summary;
   const llm = dev.data.agents.llm;
@@ -105,13 +106,13 @@ export default function Evals() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Evaluation</h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <h1 className="text-2xl font-semibold tracking-tight">Evaluation</h1>
+          <p className="mt-1 text-sm text-ink2">
             {s.n} dev scenarios, seed {dev.data.seed}, report {dev.data.created}. Misses are explained in eval/FAILURES.md.
           </p>
         </div>
-        <span className={`rounded-md px-3 py-1.5 text-sm font-semibold ${lint === 0 ? "bg-emerald-600 text-white" : "bg-red-600 text-white"}`}>
-          Linter violations: {lint}
+        <span className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-white ${lint === 0 ? "bg-good" : "bg-crit"}`}>
+          <span aria-hidden="true">{lint === 0 ? "✓" : "✕"}</span> Linter violations: {lint}
         </span>
       </div>
 
@@ -126,23 +127,23 @@ export default function Evals() {
               if (!b) return null;
               return (
                 <div key={t} className="flex items-center gap-3 text-sm">
-                  <span className="w-16 text-zinc-600">{t}</span>
-                  <div className="h-3 flex-1 rounded bg-zinc-100">
-                    <div className="h-3 rounded bg-indigo-500" style={{ width: `${b.class_accuracy * 100}%` }} />
+                  <span className="w-16 text-ink2">{t}</span>
+                  <div className="h-2.5 flex-1 rounded-full bg-surface2">
+                    <div className="h-2.5 rounded-full bg-accent" style={{ width: `${b.class_accuracy * 100}%` }} />
                   </div>
                   <span className="w-24 text-right tabular-nums">
-                    {p(b.class_accuracy, 0)} <span className="text-xs text-zinc-400">n={b.n}</span>
+                    {p(b.class_accuracy, 0)} <span className="text-xs text-ink3">n={b.n}</span>
                   </span>
                 </div>
               );
             })}
           </div>
-          <h3 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-zinc-500">By metric</h3>
+          <h3 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-ink3">By metric</h3>
           {Object.entries(s.by_metric).map(([m, b]) => (
             <div key={m} className="flex justify-between text-sm">
               <span className="font-mono text-xs">{m}</span>
               <span className="tabular-nums">
-                {p(b.class_accuracy, 0)} <span className="text-xs text-zinc-400">n={b.n}</span>
+                {p(b.class_accuracy, 0)} <span className="text-xs text-ink3">n={b.n}</span>
               </span>
             </div>
           ))}
@@ -155,51 +156,55 @@ export default function Evals() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Dev vs holdout">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-xs text-zinc-500">
-                <th className="pb-2 font-normal" />
-                <th className="pb-2 text-right font-normal">dev</th>
-                <th className="pb-2 text-right font-normal">holdout</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(0, 6).map(([label, f]) => (
-                <tr key={label} className="border-t border-zinc-100">
-                  <td className="py-1.5">{label}</td>
-                  <td className="py-1.5 text-right tabular-nums">{f(s)}</td>
-                  <td className="py-1.5 text-right tabular-nums text-zinc-500">{hs ? f(hs) : "pending"}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs text-ink3">
+                  <th className="pb-2 font-normal" />
+                  <th className="pb-2 text-right font-normal">dev</th>
+                  <th className="pb-2 text-right font-normal">holdout</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.slice(0, 6).map(([label, f]) => (
+                  <tr key={label} className="border-t border-line">
+                    <td className="py-1.5">{label}</td>
+                    <td className="py-1.5 text-right tabular-nums">{f(s)}</td>
+                    <td className="py-1.5 text-right tabular-nums text-ink3">{hs ? f(hs) : "pending"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {!hs && (
-            <p className="mt-3 text-xs text-zinc-500">
+            <p className="mt-3 text-xs text-ink3">
               The holdout split is authored separately and run once; it has not been run yet.
             </p>
           )}
         </Card>
         <Card title="Ablation: deterministic vs LLM agent">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-xs text-zinc-500">
-                <th className="pb-2 font-normal" />
-                <th className="pb-2 text-right font-normal">deterministic</th>
-                <th className="pb-2 text-right font-normal">LLM</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([label, f]) => (
-                <tr key={label} className="border-t border-zinc-100">
-                  <td className="py-1.5">{label}</td>
-                  <td className="py-1.5 text-right tabular-nums">{f(s)}</td>
-                  <td className="py-1.5 text-right tabular-nums text-zinc-500">{llm ? f(llm.summary) : "not run"}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs text-ink3">
+                  <th className="pb-2 font-normal" />
+                  <th className="pb-2 text-right font-normal">deterministic</th>
+                  <th className="pb-2 text-right font-normal">LLM</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map(([label, f]) => (
+                  <tr key={label} className="border-t border-line">
+                    <td className="py-1.5">{label}</td>
+                    <td className="py-1.5 text-right tabular-nums">{f(s)}</td>
+                    <td className="py-1.5 text-right tabular-nums text-ink3">{llm ? f(llm.summary) : "not run"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {!llm && (
-            <p className="mt-3 text-xs text-zinc-500">
+            <p className="mt-3 text-xs text-ink3">
               The LLM column needs a recorded run (`kf eval --agent both --record`) with an API key; none was available
               for this build.
             </p>
@@ -211,7 +216,7 @@ export default function Evals() {
 
       {cal.data && (
         <Card title="Null calibration" right={cal.data.inside_ci ? "inside 95% CI" : "outside 95% CI"}>
-          <p className="text-sm text-zinc-700">
+          <p className="text-sm text-ink2">
             On {cal.data.n_days} pure-noise days the z-rule fired {cal.data.z_alerts} times and CUSUM {cal.data.cusum_alarms}{" "}
             times. The threshold's binomial 95% interval is {cal.data.ci95_count[0]}–{cal.data.ci95_count[1]} alerts
             (expected rate {p(cal.data.expected_rate, 2)}).
@@ -223,7 +228,7 @@ export default function Evals() {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-zinc-500">
+              <tr className="text-left text-ink3">
                 <th className="pb-2 font-normal">Scenario</th>
                 <th className="pb-2 font-normal">Tier</th>
                 <th className="pb-2 font-normal">Expected</th>
@@ -234,7 +239,7 @@ export default function Evals() {
             </thead>
             <tbody>
               {det.scenarios.map((r) => (
-                <tr key={r.id} className={`border-t border-zinc-100 ${r.class_correct ? "" : "bg-amber-50"}`}>
+                <tr key={r.id} className={`border-t border-line ${r.class_correct ? "" : "bg-warnsoft"}`}>
                   <td className="py-1 font-mono">{r.id}</td>
                   <td className="py-1">{r.tier}</td>
                   <td className="py-1 font-mono">{r.expected}</td>
@@ -255,7 +260,7 @@ function Demo({ rep }: { rep: DemoReport }) {
   const s = rep.summary;
   return (
     <Card title="Scan-first demo on raw warehouse files" right={rep.dataset}>
-      <p className="mb-3 text-sm text-zinc-600">
+      <p className="mb-3 text-sm text-ink2">
         {rep.notes}. The engine scanned every day by itself, then investigated each alert; the answer key was used
         only to score the result. Detected {s.detected}/{s.incidents} · class correct {s.class_correct}/{s.incidents} ·
         {" "}{s.unexplained_alert_days} new alerts outside the key · linter violations {s.linter_violations}.
@@ -263,7 +268,7 @@ function Demo({ rep }: { rep: DemoReport }) {
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-left text-zinc-500">
+            <tr className="text-left text-ink3">
               <th className="pb-2 font-normal">Incident</th>
               <th className="pb-2 font-normal">Date</th>
               <th className="pb-2 font-normal">Detected</th>
@@ -274,12 +279,12 @@ function Demo({ rep }: { rep: DemoReport }) {
           </thead>
           <tbody>
             {rep.incidents.map((i) => (
-              <tr key={i.id} className={`border-t border-zinc-100 ${i.class_correct ? "" : "bg-amber-50"}`}>
+              <tr key={i.id} className={`border-t border-line ${i.class_correct ? "" : "bg-warnsoft"}`}>
                 <td className="py-1 font-mono">
-                  <Link to={`/incident/${i.run_id}`} className="text-indigo-700 hover:underline">
+                  <Link to={`/incident/${i.run_id}`} className="text-accent hover:underline">
                     {i.id}
                   </Link>{" "}
-                  <span className="text-zinc-400">{i.origin}</span>
+                  <span className="text-ink3">{i.origin}</span>
                 </td>
                 <td className="py-1 font-mono">{i.date}</td>
                 <td className="py-1">{i.detected ? "yes" : "no"}</td>

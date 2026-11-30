@@ -53,6 +53,7 @@ def run_demo(
         d0 = date.fromisoformat(inc["incident_date"])
         rec = rec_for(m, d0)
         exp = inc["expected"]
+        rec.expected = exp  # lets the web app show the answer-key verdict next to the run
         roots = exp.get("root_segments") or []
         top = _top(rec)
         incidents.append(
