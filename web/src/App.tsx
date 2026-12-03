@@ -64,7 +64,7 @@ export default function App() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-ink3">
-          <span>Synthetic fintech data, seed 42. Every number on an incident page is a ledger value: hover it.</span>
+          <span>Synthetic fintech data (seed 42) and IEEE-CIS real payments. Every number on an incident page is a ledger value: hover it.</span>
           <a href={REPO_URL} className="hover:text-ink">
             Source on GitHub
           </a>

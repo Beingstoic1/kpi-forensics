@@ -13,6 +13,10 @@ const SOURCE_TITLE: Record<string, [string, string]> = {
     "Scan-first demo",
     "Every alert the engine found by itself in a 90-day raw warehouse export with several overlapping incidents.",
   ],
+  "ieee-cis": [
+    "Real data: IEEE-CIS card payments",
+    "Every fraud-rate alert the engine found in six months of real card-not-present payments (Vesta, via Kaggle). No ground truth exists, so these are not scored.",
+  ],
 };
 
 function IncidentCard({ r }: { r: IndexEntry }) {

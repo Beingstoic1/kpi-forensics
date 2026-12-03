@@ -39,3 +39,19 @@ Report: `eval/reports/demo_fintech-demo.md`. All 8 planted incidents are detecte
 New alerts outside the key: 3 pre-payday days (Feb 25, Feb 28 and Mar 29), all classified CALENDAR_EXPECTED, which is correct because the pre-payday effect spans 5 days while the key lists 1. One false alarm: card_auth_rate on Feb 21, a CUSUM onset at z = −1.8 after the route_2 incident, classified RATE_CHANGE_BROAD. In addition, 24 days show CUSUM still above h from an earlier alarm; scan tags these `cusum_ongoing` and does not re-investigate them.
 
 Found while building the demo: the number linter split `payday+1` at `+` and flagged a bare `1` (none of the 30 dev worlds produced a post-payday key). Fixed by treating `+` as a token character, with a test first. A signed number that is not allowlisted, such as `+5`, is still a violation.
+
+## Real data: IEEE-CIS fraud_rate (2026-12-03, not scored)
+
+`kf scan ieee-cis` on the Kaggle train split (590,540 transactions, 2017-12-01 to 2018-05-31 under the assumed date anchor) raised 9 alert days; 32 ongoing-CUSUM days were hidden. There is no answer key, so nothing here is a scored miss, but three calls look wrong on inspection:
+
+| Date | Class | Why it is suspect |
+|---|---|---|
+| 2017-12-31 | DATA_PIPELINE | Transactions at 0.82 and identity at 0.49 of the trailing same-weekday median. On New Year's Eve that is almost certainly real seasonal volume, not a missing partition. The dataset has no holiday calendar, and the completeness check assumes stable volume. |
+| 2018-01-09 | DATA_PIPELINE | Same cause: early-January volume compared with a December holiday-season baseline (completeness 0.76 and 0.31). |
+| 2018-04-29 | DATA_PIPELINE | Identity completeness 0.81 with transactions at 1.00. The share of transactions with identity rows varies naturally, so a dip in it is not evidence of a lost load. |
+
+Other observations:
+- The strongest alert, 2018-03-02 (z = −3.2, RATE_CHANGE_BROAD), coincides with transaction volume at 1.83× the baseline. A low-fraud traffic surge is the likely story; the mix/rate split put it all in rate on card_network.
+- Explained shares above 100% (e.g. 222% on 2018-03-13) appear when the total move is near zero (z = −0.3), which is a CUSUM-onset alert with little to explain.
+
+Not changed: completeness and calendar thresholds stay as they are. The fix is data, not tuning: supply `context/holidays.csv` for the dataset, and on real data treat a volume dip as DATA_PIPELINE only with a load log (`pipeline_loads`) that shows a late or partial partition.
