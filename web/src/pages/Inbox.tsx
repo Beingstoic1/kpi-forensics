@@ -17,6 +17,14 @@ const SOURCE_TITLE: Record<string, [string, string]> = {
     "Real data: IEEE-CIS card payments",
     "Every fraud-rate alert the engine found in six months of real card-not-present payments (Vesta, via Kaggle). No ground truth exists, so these are not scored.",
   ],
+  "sparkov-cc": [
+    "Public data: Sparkov simulated card payments",
+    "Every alert in 18 months of simulated US card transactions (Sparkov generator by Brandon Harris; Kaggle kartik2112/fraud-detection, CC0). Fraud arrives in per-card sprees, so most moves are broad.",
+  ],
+  paysim: [
+    "Public data: PaySim mobile money",
+    "Both alerts in PaySim's 31 days (Lopez-Rojas, Elmir and Axelsson, 2016; Kaggle ealaxi/paysim1, CC BY-SA 4.0). Legitimate volume collapses after day 17 while fraud stays flat, and the engine calls it a data problem.",
+  ],
 };
 
 function IncidentCard({ r }: { r: IndexEntry }) {

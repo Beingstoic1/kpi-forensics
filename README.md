@@ -132,7 +132,10 @@ Current result: 13 of 14 incidents detected and 12 of 14 classified correctly, w
 
 `uv run kf datasets` lists what can be ingested. Download a dataset's files to `data/raw/<name>/`, then run `kf ingest <name>`, `kf scan <name>` and `kf demo --dataset <name>`.
 
-To add any other public CSV or Parquet dataset, write a mapping in `config/datasets/` (DuckDB SQL for the date, dimensions and measures) and add the metric in `config/metrics.yaml`; no Python is needed. [config/datasets/README.md](config/datasets/README.md) has the recipe and explains what makes a dataset a good fit. Mappings for PaySim and the Sparkov credit-card set are included, and both are tested on schema-identical fixtures.
+To add any other public CSV or Parquet dataset, write a mapping in `config/datasets/` (DuckDB SQL for the date, dimensions and measures) and add the metric in `config/metrics.yaml`; no Python is needed. [config/datasets/README.md](config/datasets/README.md) has the recipe and explains what makes a dataset a good fit. Mappings for PaySim and the Sparkov credit-card set are included, and both are tested on schema-identical fixtures. Both have also been run in full, and every alert is in the [live inbox](https://beingstoic1.github.io/kpi-forensics/#/inbox):
+
+- **Sparkov** ([kartik2112/fraud-detection](https://www.kaggle.com/datasets/kartik2112/fraud-detection), CC0; generator by Brandon Harris): `fraudTrain.csv`, 1.3M transactions from 2019-01-01 to 2020-06-21, raised 31 alert days. Most are RATE_CHANGE_BROAD, because the generator makes fraud in per-card sprees with no segment effect and daily fraud counts are tiny (0 to 41). Six are DATA_PIPELINE calls on post-peak volume after Labor Day and the holidays: the same false positive seen on IEEE-CIS.
+- **PaySim** ([ealaxi/paysim1](https://www.kaggle.com/datasets/ealaxi/paysim1), CC BY-SA 4.0; E. A. Lopez-Rojas, A. Elmir and S. Axelsson, *PaySim: A financial mobile money simulator for fraud detection*, 2016): 6.4M transactions over 31 days, so only the last 3 days can be scanned. Both alerts are DATA_PIPELINE, correctly: legitimate volume collapses after day 17 while fraud stays near 260 a day, and on day 31 every one of the 282 transactions is fraud.
 
 #### IEEE-CIS (real card payments)
 

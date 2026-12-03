@@ -55,3 +55,14 @@ Other observations:
 - Explained shares above 100% (e.g. 222% on 2018-03-13) appear when the total move is near zero (z = −0.3), which is a CUSUM-onset alert with little to explain.
 
 Not changed: completeness and calendar thresholds stay as they are. The fix is data, not tuning: supply `context/holidays.csv` for the dataset, and on real data treat a volume dip as DATA_PIPELINE only with a load log (`pipeline_loads`) that shows a late or partial partition.
+
+## Public data: Sparkov and PaySim (2026-12-03, not scored)
+
+**Sparkov** (`card_fraud_rate`, fraudTrain.csv, 2019-01-01 to 2020-06-21): 31 alert days (15 z-rule, 16 CUSUM onset; 60 ongoing-CUSUM days hidden). The classes were 17 RATE_CHANGE_BROAD, 5 RATE_CHANGE_LOCALIZED, 6 DATA_PIPELINE, 2 MIX_SHIFT and 1 MULTI_CAUSE.
+- The 6 DATA_PIPELINE calls (2019-09-04, -07, -10, -11, 2020-01-13, -17) are the IEEE-CIS false positive again. Volume falls about 50% after the Labor Day weekend and after the December peak (e.g. 2020-01-13: completeness 0.40 against a holiday-season baseline). There is no load log, so a real volume dip reads as a lost partition.
+- Daily fraud counts are 0 to 41 on about 1,300 to 6,000 transactions, so the rate is dominated by Poisson noise and per-card sprees. Zero-fraud days show as −100%, and the robust z fires on them. BROAD is the right answer for a generator that has no segment-level fraud effect, but most of these alerts are not actionable.
+- Explained shares far above 100% (1514.5% on 2019-10-01) again appear only when the total move is small relative to segment moves.
+
+**PaySim** (`paysim_fraud_rate`, 31 days): only 2026-01-29 to 01-31 are scannable (14 residuals plus a 4-week same-weekday baseline). Both alerts (01-30 at z = +3.0 and 01-31 at z = +118) are DATA_PIPELINE. That is correct for the data: the simulator's legitimate volume collapses from about 400k a day to under 60k after day 17 while fraud stays near 260 a day, and on day 31 all 282 transactions are fraud. A 31-day series is too short for a weekly baseline, so PaySim is a weak fit for this engine.
+
+Not changed: no threshold was moved for any public dataset.

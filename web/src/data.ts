@@ -70,4 +70,6 @@ export const METRIC_LABEL: Record<string, string> = {
   activation_rate_48h: "Card activation within 48h",
   card_auth_rate: "Card authorisation rate",
   fraud_rate: "Fraud rate",
+  paysim_fraud_rate: "Mobile-money fraud rate",
+  card_fraud_rate: "Card fraud rate",
 };
